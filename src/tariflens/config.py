@@ -16,6 +16,11 @@ class Settings(BaseSettings):
 
     database_url: str = "sqlite:///./data/tariflens.db"
     log_jsonl_path: str = "./logs/inference_metrics.jsonl"
+    document_cache_dir: str = "./data/doc_cache"
+
+    # Austrian electricity market defaults (20% USt)
+    vat_rate: float = 0.20
+    default_annual_consumption_kwh: float = 3500.0
 
     enable_document_cache: bool = True
     enable_retrieval_cache: bool = True

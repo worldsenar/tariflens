@@ -1,0 +1,296 @@
+{
+  "market": "AT",
+  "vat_rate": 0.2,
+  "pair_count": 24,
+  "pdf_count": 48,
+  "pairs": [
+    {
+      "pair_id": "at_pair_01",
+      "category": "price_increase",
+      "expected_zero_diff": false,
+      "v1_pdf": "synthetic/at_pair_01_v1.pdf",
+      "v2_pdf": "synthetic/at_pair_01_v2.pdf",
+      "ground_truth": "ground_truth/at_pair_01.json",
+      "templates": [
+        "classic_table",
+        "classic_table"
+      ]
+    },
+    {
+      "pair_id": "at_pair_02",
+      "category": "tax_basis_shift_zero_diff",
+      "expected_zero_diff": true,
+      "v1_pdf": "synthetic/at_pair_02_v1.pdf",
+      "v2_pdf": "synthetic/at_pair_02_v2.pdf",
+      "ground_truth": "ground_truth/at_pair_02.json",
+      "templates": [
+        "classic_table",
+        "prose_list"
+      ]
+    },
+    {
+      "pair_id": "at_pair_03",
+      "category": "tax_basis_shift_increase",
+      "expected_zero_diff": false,
+      "v1_pdf": "synthetic/at_pair_03_v1.pdf",
+      "v2_pdf": "synthetic/at_pair_03_v2.pdf",
+      "ground_truth": "ground_truth/at_pair_03.json",
+      "templates": [
+        "prose_list",
+        "classic_table"
+      ]
+    },
+    {
+      "pair_id": "at_pair_04",
+      "category": "unit_period_shift_zero_diff",
+      "expected_zero_diff": true,
+      "v1_pdf": "synthetic/at_pair_04_v1.pdf",
+      "v2_pdf": "synthetic/at_pair_04_v2.pdf",
+      "ground_truth": "ground_truth/at_pair_04.json",
+      "templates": [
+        "classic_table",
+        "two_column_footnotes"
+      ]
+    },
+    {
+      "pair_id": "at_pair_05",
+      "category": "unit_period_shift_increase",
+      "expected_zero_diff": false,
+      "v1_pdf": "synthetic/at_pair_05_v1.pdf",
+      "v2_pdf": "synthetic/at_pair_05_v2.pdf",
+      "ground_truth": "ground_truth/at_pair_05.json",
+      "templates": [
+        "classic_table",
+        "compact_two_page_card"
+      ]
+    },
+    {
+      "pair_id": "at_pair_06",
+      "category": "footnotes",
+      "expected_zero_diff": false,
+      "v1_pdf": "synthetic/at_pair_06_v1.pdf",
+      "v2_pdf": "synthetic/at_pair_06_v2.pdf",
+      "ground_truth": "ground_truth/at_pair_06.json",
+      "templates": [
+        "two_column_footnotes",
+        "two_column_footnotes"
+      ]
+    },
+    {
+      "pair_id": "at_pair_07",
+      "category": "gratismonate_removed",
+      "expected_zero_diff": false,
+      "v1_pdf": "synthetic/at_pair_07_v1.pdf",
+      "v2_pdf": "synthetic/at_pair_07_v2.pdf",
+      "ground_truth": "ground_truth/at_pair_07.json",
+      "templates": [
+        "compact_two_page_card",
+        "compact_two_page_card"
+      ]
+    },
+    {
+      "pair_id": "at_pair_08",
+      "category": "gratismonate_added",
+      "expected_zero_diff": false,
+      "v1_pdf": "synthetic/at_pair_08_v1.pdf",
+      "v2_pdf": "synthetic/at_pair_08_v2.pdf",
+      "ground_truth": "ground_truth/at_pair_08.json",
+      "templates": [
+        "classic_table",
+        "classic_table"
+      ]
+    },
+    {
+      "pair_id": "at_pair_09",
+      "category": "missing_fields",
+      "expected_zero_diff": false,
+      "v1_pdf": "synthetic/at_pair_09_v1.pdf",
+      "v2_pdf": "synthetic/at_pair_09_v2.pdf",
+      "ground_truth": "ground_truth/at_pair_09.json",
+      "templates": [
+        "classic_table",
+        "prose_list"
+      ]
+    },
+    {
+      "pair_id": "at_pair_10",
+      "category": "contract_terms_only",
+      "expected_zero_diff": false,
+      "v1_pdf": "synthetic/at_pair_10_v1.pdf",
+      "v2_pdf": "synthetic/at_pair_10_v2.pdf",
+      "ground_truth": "ground_truth/at_pair_10.json",
+      "templates": [
+        "classic_table",
+        "classic_table"
+      ]
+    },
+    {
+      "pair_id": "at_pair_11",
+      "category": "bindungsfrist_over_12",
+      "expected_zero_diff": false,
+      "v1_pdf": "synthetic/at_pair_11_v1.pdf",
+      "v2_pdf": "synthetic/at_pair_11_v2.pdf",
+      "ground_truth": "ground_truth/at_pair_11.json",
+      "templates": [
+        "compact_two_page_card",
+        "compact_two_page_card"
+      ]
+    },
+    {
+      "pair_id": "at_pair_12",
+      "category": "pricing_model_float",
+      "expected_zero_diff": false,
+      "v1_pdf": "synthetic/at_pair_12_v1.pdf",
+      "v2_pdf": "synthetic/at_pair_12_v2.pdf",
+      "ground_truth": "ground_truth/at_pair_12.json",
+      "templates": [
+        "classic_table",
+        "prose_list"
+      ]
+    },
+    {
+      "pair_id": "at_pair_13",
+      "category": "layout_shift_zero_diff",
+      "expected_zero_diff": true,
+      "v1_pdf": "synthetic/at_pair_13_v1.pdf",
+      "v2_pdf": "synthetic/at_pair_13_v2.pdf",
+      "ground_truth": "ground_truth/at_pair_13.json",
+      "templates": [
+        "classic_table",
+        "prose_list"
+      ]
+    },
+    {
+      "pair_id": "at_pair_14",
+      "category": "layout_shift_zero_diff",
+      "expected_zero_diff": true,
+      "v1_pdf": "synthetic/at_pair_14_v1.pdf",
+      "v2_pdf": "synthetic/at_pair_14_v2.pdf",
+      "ground_truth": "ground_truth/at_pair_14.json",
+      "templates": [
+        "two_column_footnotes",
+        "compact_two_page_card"
+      ]
+    },
+    {
+      "pair_id": "at_pair_15",
+      "category": "ambiguous_conflict",
+      "expected_zero_diff": false,
+      "v1_pdf": "synthetic/at_pair_15_v1.pdf",
+      "v2_pdf": "synthetic/at_pair_15_v2.pdf",
+      "ground_truth": "ground_truth/at_pair_15.json",
+      "templates": [
+        "classic_table",
+        "two_column_footnotes"
+      ]
+    },
+    {
+      "pair_id": "at_pair_16",
+      "category": "ambiguous_conflict",
+      "expected_zero_diff": false,
+      "v1_pdf": "synthetic/at_pair_16_v1.pdf",
+      "v2_pdf": "synthetic/at_pair_16_v2.pdf",
+      "ground_truth": "ground_truth/at_pair_16.json",
+      "templates": [
+        "classic_table",
+        "classic_table"
+      ]
+    },
+    {
+      "pair_id": "at_pair_17",
+      "category": "price_decrease",
+      "expected_zero_diff": false,
+      "v1_pdf": "synthetic/at_pair_17_v1.pdf",
+      "v2_pdf": "synthetic/at_pair_17_v2.pdf",
+      "ground_truth": "ground_truth/at_pair_17.json",
+      "templates": [
+        "classic_table",
+        "classic_table"
+      ]
+    },
+    {
+      "pair_id": "at_pair_18",
+      "category": "bonus_added",
+      "expected_zero_diff": false,
+      "v1_pdf": "synthetic/at_pair_18_v1.pdf",
+      "v2_pdf": "synthetic/at_pair_18_v2.pdf",
+      "ground_truth": "ground_truth/at_pair_18.json",
+      "templates": [
+        "prose_list",
+        "prose_list"
+      ]
+    },
+    {
+      "pair_id": "at_pair_19",
+      "category": "synonym_labels",
+      "expected_zero_diff": false,
+      "v1_pdf": "synthetic/at_pair_19_v1.pdf",
+      "v2_pdf": "synthetic/at_pair_19_v2.pdf",
+      "ground_truth": "ground_truth/at_pair_19.json",
+      "templates": [
+        "classic_table",
+        "prose_list"
+      ]
+    },
+    {
+      "pair_id": "at_pair_20",
+      "category": "unknown_tax_basis",
+      "expected_zero_diff": false,
+      "v1_pdf": "synthetic/at_pair_20_v1.pdf",
+      "v2_pdf": "synthetic/at_pair_20_v2.pdf",
+      "ground_truth": "ground_truth/at_pair_20.json",
+      "templates": [
+        "classic_table",
+        "classic_table"
+      ]
+    },
+    {
+      "pair_id": "at_pair_21",
+      "category": "netto_both",
+      "expected_zero_diff": false,
+      "v1_pdf": "synthetic/at_pair_21_v1.pdf",
+      "v2_pdf": "synthetic/at_pair_21_v2.pdf",
+      "ground_truth": "ground_truth/at_pair_21.json",
+      "templates": [
+        "classic_table",
+        "classic_table"
+      ]
+    },
+    {
+      "pair_id": "at_pair_22",
+      "category": "preisgarantie_removed",
+      "expected_zero_diff": false,
+      "v1_pdf": "synthetic/at_pair_22_v1.pdf",
+      "v2_pdf": "synthetic/at_pair_22_v2.pdf",
+      "ground_truth": "ground_truth/at_pair_22.json",
+      "templates": [
+        "compact_two_page_card",
+        "compact_two_page_card"
+      ]
+    },
+    {
+      "pair_id": "at_pair_23",
+      "category": "full_features",
+      "expected_zero_diff": false,
+      "v1_pdf": "synthetic/at_pair_23_v1.pdf",
+      "v2_pdf": "synthetic/at_pair_23_v2.pdf",
+      "ground_truth": "ground_truth/at_pair_23.json",
+      "templates": [
+        "compact_two_page_card",
+        "two_column_footnotes"
+      ]
+    },
+    {
+      "pair_id": "at_pair_24",
+      "category": "layout_shift_zero_diff",
+      "expected_zero_diff": true,
+      "v1_pdf": "synthetic/at_pair_24_v1.pdf",
+      "v2_pdf": "synthetic/at_pair_24_v2.pdf",
+      "ground_truth": "ground_truth/at_pair_24.json",
+      "templates": [
+        "two_column_footnotes",
+        "classic_table"
+      ]
+    }
+  ]
+}

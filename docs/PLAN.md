@@ -1,13 +1,13 @@
 # TarifLens — Развёрнутый план проекта (Release 1 & Release 2)
 
 **Название:** `TarifLens — Benchmarking Small Language Models for Energy Tariff Document Intelligence`  
-**Позиционирование:** *Evidence-based document intelligence & regulatory decision support pipeline for German electricity tariffs, combining structured LLM extraction, deterministic verification/business rules, RAG with metadata filtering, and GPU inference optimization.*
+**Позиционирование:** *Evidence-based document intelligence & regulatory decision support pipeline for Austrian electricity tariffs, combining structured LLM extraction, deterministic verification/business rules, RAG with metadata filtering, and GPU inference optimization.*
 
 ---
 
 ## 1. Цели и ключевые принципы
 
-Проект решает реальную бизнес-задачу немецкого энергорынка (аналог мониторинга `Preisblatt` в CRM): при выходе новой версии тарифного документа система автоматически извлекает условия, проверяет их достоверность по первоисточнику, детерминированно вычисляет финансовые изменения и риски, подтягивает релевантные положения из нормативной базы (AGB / EnWG / внутренние инструкции) и готовит отчёт для подтверждения человеком (**Human-in-the-loop**).
+Проект решает реальную бизнес-задачу австрийского энергорынка (аналог мониторинга `Preisblatt` / `Tarifblatt` в CRM): при выходе новой версии тарифного документа система автоматически извлекает условия, проверяет их достоверность по первоисточнику, детерминированно вычисляет финансовые изменения и риски (включая **20 % USt**, `Gratismonate` и `Wechselbonus`), подтягивает релевантные положения из нормативной базы (**AGB / ElWOG 2010 / E-Control / внутренние инструкции**) и готовит отчёт для подтверждения человеком (**Human-in-the-loop**).
 
 **Инженерный принцип (Tech-Scouting):**
 Мы не доказываем заранее, что «LLM или RAG всегда лучше». Мы экспериментально измеряем:
@@ -19,7 +19,7 @@
 ### Жёсткие ограничения скоупа (что сознательно НЕ делаем)
 - Без LangChain / LangGraph и без автономных ReAct-агентов (управляемый пайплайн с вероятностным извлечением и детерминированной валидацией/арифметикой).
 - Одна модель: `Qwen/Qwen3-4B-Instruct-2507`.
-- Один бизнес-процесс (немецкие тарифы электроэнергии `Preisblatt` + AGB/инструкции).
+- Один бизнес-процесс (австрийские тарифы электроэнергии `Preisblatt` / `Tarifblatt` + AGB/инструкции, **20 % USt**).
 - Без PostgreSQL, Redis, Kubernetes, отдельной векторной БД (хватает `SQLite + SQLAlchemy` и `FAISS`).
 - Без React/фронтенда, OCR, fine-tuning и без публичных туннелей из Colab (`ngrok` и т.п. запрещены ToS Colab).
 
@@ -50,7 +50,7 @@ PDF Parsing (pdfplumber / PyMuPDF) + Document Cache
    │
    ▼
 RAG Search (FAISS + Multilingual E5 + Metadata Filtering + Retrieval Cache)
-[Корпус: AGB, StromGVV / §41 EnWG, внутренние CRM-инструкции]
+[Корпус: AGB, ElWOG 2010 (§ 80 / § 76), E-Control, внутренние CRM-инструкции]
    │
    ▼
 Evidence-Grounded Impact Summary + Abstention (если нет данных)
@@ -81,49 +81,53 @@ Human Review Report + SQLite Analytics + JSONL Metrics
 **Цель Релиза 1:** получить самостоятельный, законченный, воспроизводимый и измеренный проект первого контура. Уже после Этапа 3 проект можно показывать в портфолио и на собеседованиях.  
 **Ориентир по времени:** ~10–14 часов.
 
-### Этап 1. Feasibility & Colab Inference PoC (1.5–3 ч)
+### Этап 1. Feasibility & Colab Inference PoC (1.5–3 ч) — ✅ ВЫПОЛНЕНО
 **Задачи:**
 - Создать структуру репозитория `tariflens`, `pyproject.toml`, `.env.example`, `src/tariflens/config.py`, `tests/test_smoke.py`.
 - Подготовить ноутбук `notebooks/01_inference_poc.ipynb`:
   - Автодетект GPU (`T4` / `L4` / `A100`), VRAM, CUDA, PyTorch и автоматический выбор `dtype` (`bfloat16` для L4/A100, `float16` для T4) и безопасного `--max-model-len`.
   - Запуск `vLLM` OpenAI-совместимого сервера с `--enable-prefix-caching` и `--enable-prompt-tokens-details`.
   - Проверка чтения `usage.prompt_tokens_details.cached_tokens` и замера `TTFT` (стриминг) на холодном и прогретом запросе.
-  - Пробное извлечение полей в JSON на 1–2 немецких тарифных примерах.
+  - Пробное извлечение полей в JSON на немецкоязычном тарифном примере.
 
-**Критерий готовности:**
-- `vLLM` + `Qwen3-4B-Instruct-2507` стабильно стартует в Colab;
-- подтверждено ненулевое значение `cached_tokens` при повторном префиксе и измерено ускорение `TTFT`;
-- модель корректно понимает немецкие тарифные термины и отдаёт валидный JSON.
+**Фактические результаты прогона (Colab `NVIDIA L4`, 22.0 GB VRAM, `bfloat16`, `CUDA 13.0`):**
+- `vLLM` + `Qwen/Qwen3-4B-Instruct-2507` стартовал за **240.1 сек** (включая скачивание весов и прогрев GPU); оба флага `--enable-prefix-caching` и `--enable-prompt-tokens-details` приняты без ошибок.
+- Prefix Caching (`5 340` → `5 345` токенов промпта):
+  - `COLD`: `cached_tokens = 0` (`0.0%`), `TTFT = 985.4 ms`, `28.8 tok/s`
+  - `WARM`: `cached_tokens = 5 312` (`99.4%`), `TTFT = 81.5 ms`, `28.1 tok/s` → **ускорение `TTFT` в `12.09×`**.
+- JSON-извлечение + Python-проверка цитат: валидный JSON без обёртки, **5/5 полей** с `quote_in_doc=True` (`TTFT = 85.0 ms`, `30.1 tok/s`).
 
 ### Этап 2. Dataset Generator, Regex Baseline, LLM Extraction & Evidence Tracking (4–6 ч)
 **Задачи:**
 1. **Полуавтоматический генератор датасета (`datasets/generator/`):**
-   - Генерация эталонного `Ground Truth JSON` → рендеринг PDF по **3–4 разным шаблонам вёрстки** (классическая таблица, двухколоночный лист со сносками, текстово-списочный формат).
-   - 20–30 синтетических пар `V1/V2`, покрывающих сложные случаи:
-     - немецкие десятичные разделители (`32,40 ct/kWh`);
-     - цены `brutto` и `netto`;
-     - `Grundpreis` в месяц и в год;
+   - Генерация эталонного `Ground Truth JSON` → рендеринг PDF по **4 разным шаблонам вёрстки** (классическая таблица, двухколоночный лист со сносками, текстово-списочный формат, двухстраничная карточка).
+   - 24 синтетические австрийские пары `V1/V2` (4-значные PLZ, оговорка *exkl. Netzentgelte, Steuern und Abgaben*, `20 % USt`), покрывающие сложные случаи:
+     - немецкие десятичные разделители (`16,80 ct/kWh`);
+     - цены `brutto` и `netto` (AT **20 % USt**);
+     - `Grundpreis` / `Grundpauschale` в месяц и в год;
      - важные условия в сносках (`*`, `1)`);
      - отсутствующие поля (`not_present`);
-     - изменения только в текстовых условиях;
+     - изменения только в текстовых условиях (`Fixpreis` → `Float / ÖSPI`, `Bindungsfrist`);
+     - появление/отмена `Gratismonate` и `Neukundenbonus` / `Wechselbonus`;
      - одинаковое содержание при изменённой вёрстке (нулевой diff);
      - противоречивые/неоднозначные условия (`ambiguous`).
-   - Отдельный отложенный набор из 5–10 реальных публичных немецких `Preisblatt` PDF (`datasets/real_pdfs/`), не используемый при подборе промптов.
+   - Отдельный отложенный набор из 5–10 реальных публичных австрийских `Preisblatt` PDF (`datasets/real_pdfs/`), не используемый при подборе промптов (добавляется позже).
 2. **Парсинг и Document Cache (`src/tariflens/ingestion/`):**
-   - Постраничное извлечение текста и таблиц (`pdfplumber` + fallback).
+   - Постраничное извлечение текста и таблиц (`pdfplumber` + fallback на PyMuPDF).
    - Document Cache по ключу `(sha256(pdf), parser_version)`.
 3. **Regex Baseline (`src/tariflens/extraction/regex_extractor.py`):**
    - Простой детерминированный экстрактор без LLM для честного сравнения `Regex vs LLM`.
 4. **LLM Extraction + Evidence Tracking (`src/tariflens/extraction/`):**
-   - Pydantic-схема с `ExtractedField`: `value`, `unit`, `tax_basis`, `source_page`, `source_text`, `status`.
+   - Pydantic-схема с `ExtractedField`: `value`, `unit`, `tax_basis`, `source_page`, `source_text`, `status`, `verification_note`.
+   - 7 полей тарифа: `arbeitspreis`, `grundpreis`, `preisgarantie_monate`, `mindestvertragsdauer_monate`, `neukundenbonus`, `gratismonate`, `kuendigungsfrist_wochen`.
    - Статусы полей: `verified`, `needs_review`, `not_present`, `ambiguous`, `extraction_failed`.
    - 1 автоматический retry при ошибке валидации Pydantic.
-   - Независимый Python-верификатор `verify_evidence()`: нормализует пробелы/переносы, проверяет наличие `source_text` на `source_page` и совпадение числа внутри цитаты; при несовпадении понижает статус до `needs_review`.
+   - Независимый Python-верификатор `verify_extraction()`: нормализует пробелы/переносы, проверяет наличие `source_text` на `source_page`, совпадение числа внутри цитаты и отсутствие конфликта `tax_basis`; при несовпадении понижает статус до `needs_review`.
 5. **Deterministic Diff, Business Rules & Annual Cost Impact (`src/tariflens/pipeline/`):**
-   - Вычисление абсолютных и процентных дельт в Python (нормализация `€/Monat` → `€/Jahr`, учёт `netto`/`brutto`).
-   - Бизнес-правила риска (рост `Arbeitspreis`/`Grundpreis`, сокращение `Preisgarantie`, удлинение `Mindestvertragsdauer`, статус `needs_review`).
-   - Расчёт **Annual Cost Impact** для заданного `Jahresverbrauch` (например, `3.500 kWh`): годовая стоимость до/после, разница в `€` и `%`, флаг `Prüfung erforderlich`.
-   - `pytest`-тесты для парсера, regex, evidence verifier, diff и cost impact (работают локально без GPU).
+   - Вычисление абсолютных и процентных дельт в Python (нормализация `€/Monat` → `€/Jahr`, учёт `netto`/`brutto` с **20 % USt**).
+   - Бизнес-правила риска (рост `Arbeitspreis`/`Grundpreis`, сокращение/отмена `Preisgarantie`, удлинение `Bindungsfrist` / предупреждение при > 12 мес., сокращение бонусов/`Gratismonate`, переход на `Float`/`ÖSPI`, статус `needs_review`).
+   - Расчёт **Annual Cost Impact** для заданного `Jahresverbrauch` (например, `3.500 kWh`): годовая стоимость 1-го года (с `Gratismonate` и `Neukundenbonus`) и повторяющихся лет (`recurring`), разница в `€` и `%`, флаг `Prüfung erforderlich`.
+   - `pytest`-тесты для генератора, парсера, regex, evidence verifier, LLM-клиента (с моком), diff и cost impact (работают локально без GPU).
 
 **Критерий готовности:**
 - локальные `pytest` зелёные;
@@ -155,7 +159,7 @@ Human Review Report + SQLite Analytics + JSONL Metrics
 ### Этап 4. Regulatory & Policy RAG Corpus + Metadata Filtering (4–6 ч)
 **Задачи:**
 - Собрать корпус базы знаний (`datasets/knowledge_base/`, суммарно ~25–30K токенов — достаточно для масштабирования `4K → 32K`):
-  - выдержки из публичных немецких AGB поставщиков, StromGVV / §41 EnWG (`Sonderkündigungsrecht`, сроки уведомления);
+  - выдержки из публичных австрийских AGB поставщиков (Wien Energie, Verbund, EVN, Energie Steiermark, KELAG и др.), **ElWOG 2010 (§ 80 / § 76)**, правила **E-Control** (`Widerspruchsrecht`, сроки уведомления);
   - синтетические внутренние CRM-инструкции по эскалации и уведомлению клиентов.
 - Для каждого документа и чанка хранить структурированные метаданные:
   `supplier`, `contract_type`, `document_type`, `valid_from`, `valid_until`, `jurisdiction`, `source_priority`.

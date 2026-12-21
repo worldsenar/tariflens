@@ -1,0 +1,118 @@
+{
+  "pair_id": "at_pair_19",
+  "market": "AT",
+  "vat_rate": 0.2,
+  "category": "synonym_labels",
+  "description": "Austrian synonym labels across versions",
+  "expected_zero_diff": false,
+  "v1": {
+    "pdf_file": "synthetic/at_pair_19_v1.pdf",
+    "expected": {
+      "doc_id": "at_pair_19_v1",
+      "template": "classic_table",
+      "supplier": "EVN Energieversorgung NÖ (Muster)",
+      "tariff_name": "NÖ Aktiv",
+      "valid_from": "01.01.2026",
+      "pricing_model": "Fixpreis",
+      "fields": {
+        "arbeitspreis": {
+          "value": 17.4,
+          "unit": "ct/kWh",
+          "tax_basis": "brutto",
+          "status": "verified"
+        },
+        "grundpreis": {
+          "value": 4.5,
+          "unit": "€/Monat",
+          "tax_basis": "brutto",
+          "status": "verified"
+        },
+        "preisgarantie_monate": {
+          "value": null,
+          "unit": null,
+          "tax_basis": "unknown",
+          "status": "not_present"
+        },
+        "mindestvertragsdauer_monate": {
+          "value": 12,
+          "unit": "Monate",
+          "tax_basis": "unknown",
+          "status": "verified"
+        },
+        "neukundenbonus": {
+          "value": 80.0,
+          "unit": "€",
+          "tax_basis": "brutto",
+          "status": "verified"
+        },
+        "gratismonate": {
+          "value": null,
+          "unit": null,
+          "tax_basis": "unknown",
+          "status": "not_present"
+        },
+        "kuendigungsfrist_wochen": {
+          "value": null,
+          "unit": null,
+          "tax_basis": "unknown",
+          "status": "not_present"
+        }
+      }
+    }
+  },
+  "v2": {
+    "pdf_file": "synthetic/at_pair_19_v2.pdf",
+    "expected": {
+      "doc_id": "at_pair_19_v2",
+      "template": "prose_list",
+      "supplier": "EVN Energieversorgung NÖ (Muster)",
+      "tariff_name": "NÖ Aktiv",
+      "valid_from": "01.06.2026",
+      "pricing_model": "Fixpreis",
+      "fields": {
+        "arbeitspreis": {
+          "value": 18.9,
+          "unit": "ct/kWh",
+          "tax_basis": "brutto",
+          "status": "verified"
+        },
+        "grundpreis": {
+          "value": 5.0,
+          "unit": "€/Monat",
+          "tax_basis": "brutto",
+          "status": "verified"
+        },
+        "preisgarantie_monate": {
+          "value": null,
+          "unit": null,
+          "tax_basis": "unknown",
+          "status": "not_present"
+        },
+        "mindestvertragsdauer_monate": {
+          "value": 12,
+          "unit": "Monate",
+          "tax_basis": "unknown",
+          "status": "verified"
+        },
+        "neukundenbonus": {
+          "value": 50.0,
+          "unit": "€",
+          "tax_basis": "brutto",
+          "status": "verified"
+        },
+        "gratismonate": {
+          "value": null,
+          "unit": null,
+          "tax_basis": "unknown",
+          "status": "not_present"
+        },
+        "kuendigungsfrist_wochen": {
+          "value": null,
+          "unit": null,
+          "tax_basis": "unknown",
+          "status": "not_present"
+        }
+      }
+    }
+  }
+}

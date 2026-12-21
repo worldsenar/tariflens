@@ -1,0 +1,118 @@
+{
+  "pair_id": "at_pair_07",
+  "market": "AT",
+  "vat_rate": 0.2,
+  "category": "gratismonate_removed",
+  "description": "2 Gratismonate removed on renewal",
+  "expected_zero_diff": false,
+  "v1": {
+    "pdf_file": "synthetic/at_pair_07_v1.pdf",
+    "expected": {
+      "doc_id": "at_pair_07_v1",
+      "template": "compact_two_page_card",
+      "supplier": "TIWAG Alpenstrom GmbH (Muster)",
+      "tariff_name": "AlpenStrom Bonus",
+      "valid_from": "01.01.2026",
+      "pricing_model": "Fixpreis",
+      "fields": {
+        "arbeitspreis": {
+          "value": 20.0,
+          "unit": "ct/kWh",
+          "tax_basis": "brutto",
+          "status": "verified"
+        },
+        "grundpreis": {
+          "value": 4.9,
+          "unit": "€/Monat",
+          "tax_basis": "brutto",
+          "status": "verified"
+        },
+        "preisgarantie_monate": {
+          "value": 12,
+          "unit": "Monate",
+          "tax_basis": "unknown",
+          "status": "verified"
+        },
+        "mindestvertragsdauer_monate": {
+          "value": 12,
+          "unit": "Monate",
+          "tax_basis": "unknown",
+          "status": "verified"
+        },
+        "neukundenbonus": {
+          "value": null,
+          "unit": null,
+          "tax_basis": "unknown",
+          "status": "not_present"
+        },
+        "gratismonate": {
+          "value": 2,
+          "unit": "Monate",
+          "tax_basis": "unknown",
+          "status": "verified"
+        },
+        "kuendigungsfrist_wochen": {
+          "value": null,
+          "unit": null,
+          "tax_basis": "unknown",
+          "status": "not_present"
+        }
+      }
+    }
+  },
+  "v2": {
+    "pdf_file": "synthetic/at_pair_07_v2.pdf",
+    "expected": {
+      "doc_id": "at_pair_07_v2",
+      "template": "compact_two_page_card",
+      "supplier": "TIWAG Alpenstrom GmbH (Muster)",
+      "tariff_name": "AlpenStrom Bonus",
+      "valid_from": "01.08.2026",
+      "pricing_model": "Fixpreis",
+      "fields": {
+        "arbeitspreis": {
+          "value": 20.0,
+          "unit": "ct/kWh",
+          "tax_basis": "brutto",
+          "status": "verified"
+        },
+        "grundpreis": {
+          "value": 4.9,
+          "unit": "€/Monat",
+          "tax_basis": "brutto",
+          "status": "verified"
+        },
+        "preisgarantie_monate": {
+          "value": 12,
+          "unit": "Monate",
+          "tax_basis": "unknown",
+          "status": "verified"
+        },
+        "mindestvertragsdauer_monate": {
+          "value": 12,
+          "unit": "Monate",
+          "tax_basis": "unknown",
+          "status": "verified"
+        },
+        "neukundenbonus": {
+          "value": null,
+          "unit": null,
+          "tax_basis": "unknown",
+          "status": "not_present"
+        },
+        "gratismonate": {
+          "value": null,
+          "unit": null,
+          "tax_basis": "unknown",
+          "status": "not_present"
+        },
+        "kuendigungsfrist_wochen": {
+          "value": null,
+          "unit": null,
+          "tax_basis": "unknown",
+          "status": "not_present"
+        }
+      }
+    }
+  }
+}

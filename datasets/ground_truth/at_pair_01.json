@@ -1,0 +1,118 @@
+{
+  "pair_id": "at_pair_01",
+  "market": "AT",
+  "vat_rate": 0.2,
+  "category": "price_increase",
+  "description": "Arbeitspreis and Grundpreis brutto increase",
+  "expected_zero_diff": false,
+  "v1": {
+    "pdf_file": "synthetic/at_pair_01_v1.pdf",
+    "expected": {
+      "doc_id": "at_pair_01_v1",
+      "template": "classic_table",
+      "supplier": "Wien Energie Vertrieb GmbH (Muster)",
+      "tariff_name": "Optima Strom Fix",
+      "valid_from": "01.01.2026",
+      "pricing_model": "Fixpreis",
+      "fields": {
+        "arbeitspreis": {
+          "value": 18.0,
+          "unit": "ct/kWh",
+          "tax_basis": "brutto",
+          "status": "verified"
+        },
+        "grundpreis": {
+          "value": 4.8,
+          "unit": "€/Monat",
+          "tax_basis": "brutto",
+          "status": "verified"
+        },
+        "preisgarantie_monate": {
+          "value": 12,
+          "unit": "Monate",
+          "tax_basis": "unknown",
+          "status": "verified"
+        },
+        "mindestvertragsdauer_monate": {
+          "value": 12,
+          "unit": "Monate",
+          "tax_basis": "unknown",
+          "status": "verified"
+        },
+        "neukundenbonus": {
+          "value": null,
+          "unit": null,
+          "tax_basis": "unknown",
+          "status": "not_present"
+        },
+        "gratismonate": {
+          "value": null,
+          "unit": null,
+          "tax_basis": "unknown",
+          "status": "not_present"
+        },
+        "kuendigungsfrist_wochen": {
+          "value": 2,
+          "unit": "Wochen",
+          "tax_basis": "unknown",
+          "status": "verified"
+        }
+      }
+    }
+  },
+  "v2": {
+    "pdf_file": "synthetic/at_pair_01_v2.pdf",
+    "expected": {
+      "doc_id": "at_pair_01_v2",
+      "template": "classic_table",
+      "supplier": "Wien Energie Vertrieb GmbH (Muster)",
+      "tariff_name": "Optima Strom Fix",
+      "valid_from": "01.04.2026",
+      "pricing_model": "Fixpreis",
+      "fields": {
+        "arbeitspreis": {
+          "value": 21.6,
+          "unit": "ct/kWh",
+          "tax_basis": "brutto",
+          "status": "verified"
+        },
+        "grundpreis": {
+          "value": 5.9,
+          "unit": "€/Monat",
+          "tax_basis": "brutto",
+          "status": "verified"
+        },
+        "preisgarantie_monate": {
+          "value": 12,
+          "unit": "Monate",
+          "tax_basis": "unknown",
+          "status": "verified"
+        },
+        "mindestvertragsdauer_monate": {
+          "value": 12,
+          "unit": "Monate",
+          "tax_basis": "unknown",
+          "status": "verified"
+        },
+        "neukundenbonus": {
+          "value": null,
+          "unit": null,
+          "tax_basis": "unknown",
+          "status": "not_present"
+        },
+        "gratismonate": {
+          "value": null,
+          "unit": null,
+          "tax_basis": "unknown",
+          "status": "not_present"
+        },
+        "kuendigungsfrist_wochen": {
+          "value": 2,
+          "unit": "Wochen",
+          "tax_basis": "unknown",
+          "status": "verified"
+        }
+      }
+    }
+  }
+}

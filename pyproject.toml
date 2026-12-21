@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tariflens"
 version = "0.1.0"
-description = "Evidence-grounded document intelligence pipeline for German electricity tariffs with vLLM benchmarking"
+description = "Evidence-grounded document intelligence pipeline for Austrian electricity tariffs with vLLM benchmarking"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -43,7 +43,7 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 
 [tool.ruff]
 line-length = 100

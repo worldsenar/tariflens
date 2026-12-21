@@ -20,6 +20,8 @@ htmlcov/
 .env.local
 
 # Local runtime artifacts & caches
+data/
+datasets/synthetic/*.pdf
 *.db
 *.sqlite
 *.sqlite3

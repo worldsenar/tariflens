@@ -1,0 +1,118 @@
+{
+  "pair_id": "at_pair_24",
+  "market": "AT",
+  "vat_rate": 0.2,
+  "category": "layout_shift_zero_diff",
+  "description": "Netto yearly vs brutto monthly equivalent (zero diff)",
+  "expected_zero_diff": true,
+  "v1": {
+    "pdf_file": "synthetic/at_pair_24_v1.pdf",
+    "expected": {
+      "doc_id": "at_pair_24_v1",
+      "template": "two_column_footnotes",
+      "supplier": "KELAG Kärnten Strom GmbH (Muster)",
+      "tariff_name": "Kärnten Netto/Brutto",
+      "valid_from": "01.03.2026",
+      "pricing_model": "Fixpreis",
+      "fields": {
+        "arbeitspreis": {
+          "value": 20.0,
+          "unit": "ct/kWh",
+          "tax_basis": "netto",
+          "status": "verified"
+        },
+        "grundpreis": {
+          "value": 60.0,
+          "unit": "€/Jahr",
+          "tax_basis": "netto",
+          "status": "verified"
+        },
+        "preisgarantie_monate": {
+          "value": 12,
+          "unit": "Monate",
+          "tax_basis": "unknown",
+          "status": "verified"
+        },
+        "mindestvertragsdauer_monate": {
+          "value": 0,
+          "unit": "Monate",
+          "tax_basis": "unknown",
+          "status": "verified"
+        },
+        "neukundenbonus": {
+          "value": null,
+          "unit": null,
+          "tax_basis": "unknown",
+          "status": "not_present"
+        },
+        "gratismonate": {
+          "value": null,
+          "unit": null,
+          "tax_basis": "unknown",
+          "status": "not_present"
+        },
+        "kuendigungsfrist_wochen": {
+          "value": null,
+          "unit": null,
+          "tax_basis": "unknown",
+          "status": "not_present"
+        }
+      }
+    }
+  },
+  "v2": {
+    "pdf_file": "synthetic/at_pair_24_v2.pdf",
+    "expected": {
+      "doc_id": "at_pair_24_v2",
+      "template": "classic_table",
+      "supplier": "KELAG Kärnten Strom GmbH (Muster)",
+      "tariff_name": "Kärnten Netto/Brutto",
+      "valid_from": "01.03.2026",
+      "pricing_model": "Fixpreis",
+      "fields": {
+        "arbeitspreis": {
+          "value": 24.0,
+          "unit": "ct/kWh",
+          "tax_basis": "brutto",
+          "status": "verified"
+        },
+        "grundpreis": {
+          "value": 6.0,
+          "unit": "€/Monat",
+          "tax_basis": "brutto",
+          "status": "verified"
+        },
+        "preisgarantie_monate": {
+          "value": 12,
+          "unit": "Monate",
+          "tax_basis": "unknown",
+          "status": "verified"
+        },
+        "mindestvertragsdauer_monate": {
+          "value": 0,
+          "unit": "Monate",
+          "tax_basis": "unknown",
+          "status": "verified"
+        },
+        "neukundenbonus": {
+          "value": null,
+          "unit": null,
+          "tax_basis": "unknown",
+          "status": "not_present"
+        },
+        "gratismonate": {
+          "value": null,
+          "unit": null,
+          "tax_basis": "unknown",
+          "status": "not_present"
+        },
+        "kuendigungsfrist_wochen": {
+          "value": null,
+          "unit": null,
+          "tax_basis": "unknown",
+          "status": "not_present"
+        }
+      }
+    }
+  }
+}
