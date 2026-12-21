@@ -1,0 +1,785 @@
+[
+  {
+    "doc_id": "wien_energie_optima_aktiv_2026_12",
+    "supplier": "Wien Energie",
+    "tariff_name": "Strom OPTIMA Aktiv",
+    "pages": 4,
+    "extraction": {
+      "supplier": "Wien Energie Vertrieb GmbH & Co KG",
+      "tariff_name": "Strom OPTIMA Aktiv",
+      "valid_from": "01.12.2026",
+      "pricing_model": "Float/ÖSPI",
+      "arbeitspreis": {
+        "value": 30.4415,
+        "unit": "ct/kWh",
+        "tax_basis": "netto",
+        "source_page": 1,
+        "source_text": "Verbrauchspreis 100% Öko in Cent/kWh1 30,4415 39,0869",
+        "status": "verified",
+        "verification_note": null
+      },
+      "grundpreis": {
+        "value": 50.0461,
+        "unit": "€/Jahr",
+        "tax_basis": "netto",
+        "source_page": 1,
+        "source_text": "Grundpreis in EUR/Jahr 50,0461 64,2592",
+        "status": "verified",
+        "verification_note": null
+      },
+      "preisgarantie_monate": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "source_text": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "mindestvertragsdauer_monate": {
+        "value": 0,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "source_page": 4,
+        "source_text": "Keine Vertragsbindung",
+        "status": "needs_review",
+        "verification_note": "Extracted value 0 does not match any number in source_text."
+      },
+      "neukundenbonus": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "source_text": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "gratismonate": {
+        "value": null,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "source_page": null,
+        "source_text": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "kuendigungsfrist_wochen": {
+        "value": 2,
+        "unit": "Wochen",
+        "tax_basis": "unknown",
+        "source_page": 4,
+        "source_text": "Der Vertrag kann jederzeit unter Einhaltung einer Frist von zwei Wochen gekündigt werden.",
+        "status": "needs_review",
+        "verification_note": "Extracted value 2 does not match any number in source_text."
+      },
+      "raw_warnings": []
+    },
+    "metrics": {
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "ttft_ms": 2015.43,
+      "total_latency_ms": 21667.39,
+      "prompt_tokens": 4393,
+      "cached_tokens": 0,
+      "completion_tokens": 550,
+      "tokens_per_second": 27.99,
+      "retries": 0,
+      "validation_status": "ok"
+    }
+  },
+  {
+    "doc_id": "wien_energie_optima_entspannt_plus_2026_12",
+    "supplier": "Wien Energie",
+    "tariff_name": "Strom OPTIMA Entspannt plus",
+    "pages": 4,
+    "extraction": {
+      "supplier": "Wien Energie Vertrieb GmbH & Co KG",
+      "tariff_name": "Strom OPTIMA Entspannt plus",
+      "valid_from": "01.11.2026",
+      "pricing_model": "Float/ÖSPI",
+      "arbeitspreis": {
+        "value": 13.0595,
+        "unit": "Cent/kWh",
+        "tax_basis": "netto",
+        "source_page": 4,
+        "source_text": "Verbrauchpreis 13,0595 Cent/kWh netto 16,7684 Cent/kWh brutto",
+        "status": "verified",
+        "verification_note": null
+      },
+      "grundpreis": {
+        "value": 60.1659,
+        "unit": "€/Jahr",
+        "tax_basis": "netto",
+        "source_page": 4,
+        "source_text": "Grundpreis 60,1659 EUR/JAHR netto 77,2530 EUR/JAHR brutto",
+        "status": "verified",
+        "verification_note": null
+      },
+      "preisgarantie_monate": {
+        "value": 12,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "source_page": 1,
+        "source_text": "Der untenstehende Energiepreis bleibt für die Dauer von 12 Monaten ab Vertragsbeginn unverändert.",
+        "status": "verified",
+        "verification_note": null
+      },
+      "mindestvertragsdauer_monate": {
+        "value": 12,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "source_page": 4,
+        "source_text": "bei Auswahl Option \"12 Monate Vertragsbindung\": Bindungsfrist: 12 Monate ab Vertragsbeginn",
+        "status": "needs_review",
+        "verification_note": "Quote not found verbatim on page 4."
+      },
+      "neukundenbonus": {
+        "value": 2.6572,
+        "unit": "Cent/kWh",
+        "tax_basis": "brutto",
+        "source_page": 1,
+        "source_text": "Bei Auswahl der Option \"12 Monate Vertragsbindung\" erhalten Sie für die Dauer von 12 Monaten ab Vertragsbeginn einen Rabatt von 2,6572 Cent/kWh brutto",
+        "status": "verified",
+        "verification_note": null
+      },
+      "gratismonate": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "source_text": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "kuendigungsfrist_wochen": {
+        "value": 2,
+        "unit": "Wochen",
+        "tax_basis": "unknown",
+        "source_page": 4,
+        "source_text": "Der Vertrag kann unter Einhaltung einer Kündigungsfrist von zwei Wochen frühestens zum Ende der Bindungsfrist gekündigt werden.",
+        "status": "needs_review",
+        "verification_note": "Extracted value 2 does not match any number in source_text."
+      },
+      "raw_warnings": []
+    },
+    "metrics": {
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "ttft_ms": 1369.29,
+      "total_latency_ms": 26963.0,
+      "prompt_tokens": 7313,
+      "cached_tokens": 512,
+      "completion_tokens": 683,
+      "tokens_per_second": 26.69,
+      "retries": 0,
+      "validation_status": "ok"
+    }
+  },
+  {
+    "doc_id": "evn_optima_aktiv",
+    "supplier": "EVN",
+    "tariff_name": "Optima Aktiv",
+    "pages": 4,
+    "extraction": {
+      "supplier": "EVN Energievertrieb GmbH & Co KG",
+      "tariff_name": "Optima Aktiv",
+      "valid_from": "26.11.2026",
+      "pricing_model": "Float/ÖSPI",
+      "arbeitspreis": {
+        "value": 33.97,
+        "unit": "ct/kWh",
+        "tax_basis": "netto",
+        "source_page": 1,
+        "source_text": "Verbrauchspreis* in ct/kWh 33,9700 40,7640",
+        "status": "verified",
+        "verification_note": null
+      },
+      "grundpreis": {
+        "value": 66.24,
+        "unit": "€/Jahr",
+        "tax_basis": "netto",
+        "source_page": 1,
+        "source_text": "Grundpreis in EUR/Jahr 66,24 79,49",
+        "status": "verified",
+        "verification_note": null
+      },
+      "preisgarantie_monate": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "source_text": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "mindestvertragsdauer_monate": {
+        "value": 0,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "source_page": 4,
+        "source_text": "Keine Vertragsbindung",
+        "status": "needs_review",
+        "verification_note": "Extracted value 0 does not match any number in source_text."
+      },
+      "neukundenbonus": {
+        "value": null,
+        "unit": "€",
+        "tax_basis": "unknown",
+        "source_page": null,
+        "source_text": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "gratismonate": {
+        "value": null,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "source_page": null,
+        "source_text": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "kuendigungsfrist_wochen": {
+        "value": 2,
+        "unit": "Wochen",
+        "tax_basis": "unknown",
+        "source_page": 4,
+        "source_text": "Der Vertrag kann jederzeit unter Einhaltung einer Frist von zwei Wochen gekündigt werden.",
+        "status": "needs_review",
+        "verification_note": "Extracted value 2 does not match any number in source_text."
+      },
+      "raw_warnings": []
+    },
+    "metrics": {
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "ttft_ms": 772.2,
+      "total_latency_ms": 19917.31,
+      "prompt_tokens": 4633,
+      "cached_tokens": 512,
+      "completion_tokens": 534,
+      "tokens_per_second": 27.89,
+      "retries": 0,
+      "validation_status": "ok"
+    }
+  },
+  {
+    "doc_id": "evn_optima_garant_natur12",
+    "supplier": "EVN",
+    "tariff_name": "Optima Garant - Grundversorgung",
+    "pages": 4,
+    "extraction": {
+      "supplier": "EVN Energievertrieb GmbH & Co KG",
+      "tariff_name": "Optima Garant",
+      "valid_from": "01.10.2026",
+      "pricing_model": "Float/ÖSPI",
+      "arbeitspreis": {
+        "value": 20.36,
+        "unit": "ct/kWh",
+        "tax_basis": "netto",
+        "source_page": 1,
+        "source_text": "Verbrauchspreis in ct/kWh 20,3600 24,4320",
+        "status": "verified",
+        "verification_note": null
+      },
+      "grundpreis": {
+        "value": 72.0,
+        "unit": "€/Jahr",
+        "tax_basis": "netto",
+        "source_page": 1,
+        "source_text": "Grundpreis in EUR/Jahr 72,00 86,40",
+        "status": "verified",
+        "verification_note": null
+      },
+      "preisgarantie_monate": {
+        "value": 12,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "source_page": 1,
+        "source_text": "mit 12 Monaten Preisgarantie",
+        "status": "verified",
+        "verification_note": null
+      },
+      "mindestvertragsdauer_monate": {
+        "value": 0,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "source_page": 4,
+        "source_text": "Keine Vertragsbindung",
+        "status": "needs_review",
+        "verification_note": "Extracted value 0 does not match any number in source_text."
+      },
+      "neukundenbonus": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "source_text": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "gratismonate": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "source_text": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "kuendigungsfrist_wochen": {
+        "value": 2,
+        "unit": "Wochen",
+        "tax_basis": "unknown",
+        "source_page": 1,
+        "source_text": "unter Einhaltung einer Kündigungsfrist von zwei Wochen seitens des Kunden",
+        "status": "needs_review",
+        "verification_note": "Extracted value 2 does not match any number in source_text."
+      },
+      "raw_warnings": []
+    },
+    "metrics": {
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "ttft_ms": 891.98,
+      "total_latency_ms": 20431.73,
+      "prompt_tokens": 5278,
+      "cached_tokens": 512,
+      "completion_tokens": 540,
+      "tokens_per_second": 27.64,
+      "retries": 0,
+      "validation_status": "ok"
+    }
+  },
+  {
+    "doc_id": "tiwag_comfort_privat",
+    "supplier": "TIWAG",
+    "tariff_name": "comfort privat",
+    "pages": 3,
+    "extraction": {
+      "supplier": "TIWAG",
+      "tariff_name": "comfort privat",
+      "valid_from": "01.12.2026",
+      "pricing_model": "Float/ÖSPI",
+      "arbeitspreis": {
+        "value": 12.8,
+        "unit": "ct/kWh",
+        "tax_basis": "netto",
+        "source_page": 1,
+        "source_text": "Arbeitspreis 12,80 15,36 Cent/kWh",
+        "status": "verified",
+        "verification_note": null
+      },
+      "grundpreis": {
+        "value": 30.0,
+        "unit": "€/Jahr",
+        "tax_basis": "netto",
+        "source_page": 1,
+        "source_text": "Grundpreis 30,00 36,00 Euro/Jahr2",
+        "status": "needs_review",
+        "verification_note": "Quote not found verbatim on page 1."
+      },
+      "preisgarantie_monate": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "source_text": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "mindestvertragsdauer_monate": {
+        "value": 0,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "source_page": 2,
+        "source_text": "Der Liefervertrag wird unbefristet abgeschlossen und kann von Kundinnen und Kunden unter Einhaltung einer Frist von zwei Wochen und von TIWAG unter Einhaltung einer Frist von acht Wochen gekündigt werden (ordentliche Kündigung).",
+        "status": "verified",
+        "verification_note": null
+      },
+      "neukundenbonus": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "source_text": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "gratismonate": {
+        "value": null,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "source_page": null,
+        "source_text": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "kuendigungsfrist_wochen": {
+        "value": 2,
+        "unit": "Wochen",
+        "tax_basis": "unknown",
+        "source_page": 2,
+        "source_text": "Der Liefervertrag wird unbefristet abgeschlossen und kann von Kundinnen und Kunden unter Einhaltung einer Frist von zwei Wochen und von TIWAG unter Einhaltung einer Frist von acht Wochen gekündigt werden (ordentliche Kündigung).",
+        "status": "needs_review",
+        "verification_note": "Extracted value 2 does not match any number in source_text."
+      },
+      "raw_warnings": []
+    },
+    "metrics": {
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "ttft_ms": 627.54,
+      "total_latency_ms": 22067.25,
+      "prompt_tokens": 4003,
+      "cached_tokens": 512,
+      "completion_tokens": 604,
+      "tokens_per_second": 28.17,
+      "retries": 0,
+      "validation_status": "ok"
+    }
+  },
+  {
+    "doc_id": "salzburg_ag_preisfix_privat",
+    "supplier": "Salzburg AG",
+    "tariff_name": "Strom Preisfix Privat",
+    "pages": 3,
+    "extraction": {
+      "supplier": "Salzburg AG für Energie, Verkehr und Telekommunikation",
+      "tariff_name": "Strom Preisfix Privat",
+      "valid_from": "01.05.2026",
+      "pricing_model": "Fixpreis",
+      "arbeitspreis": {
+        "value": 9.9,
+        "unit": "ct/kWh",
+        "tax_basis": "netto",
+        "source_page": 1,
+        "source_text": "Arbeitspreis pro kWh netto 9,9000",
+        "status": "needs_review",
+        "verification_note": "Quote not found verbatim on page 1."
+      },
+      "grundpreis": {
+        "value": 60.0,
+        "unit": "€/Jahr",
+        "tax_basis": "netto",
+        "source_page": 1,
+        "source_text": "Grundentgelt pro Jahr Euro netto 60,00",
+        "status": "needs_review",
+        "verification_note": "Quote not found verbatim on page 1."
+      },
+      "preisgarantie_monate": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": 1,
+        "source_text": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "mindestvertragsdauer_monate": {
+        "value": 0,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "source_page": 2,
+        "source_text": "Es ist keine Mindestvertragslaufzeit für den Kunden vereinbart.",
+        "status": "needs_review",
+        "verification_note": "Extracted value 0 does not match any number in source_text."
+      },
+      "neukundenbonus": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "source_text": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "gratismonate": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "source_text": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "kuendigungsfrist_wochen": {
+        "value": 14,
+        "unit": "Wochen",
+        "tax_basis": "unknown",
+        "source_page": 2,
+        "source_text": "Der Kunde ist berechtigt, den Liefervertrag jederzeit unter Einhaltung einer Kündigungsfrist von 14 Tagen zu beenden.",
+        "status": "verified",
+        "verification_note": null
+      },
+      "raw_warnings": []
+    },
+    "metrics": {
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "ttft_ms": 291.69,
+      "total_latency_ms": 19043.44,
+      "prompt_tokens": 2222,
+      "cached_tokens": 512,
+      "completion_tokens": 544,
+      "tokens_per_second": 29.01,
+      "retries": 0,
+      "validation_status": "ok"
+    }
+  },
+  {
+    "doc_id": "energieag_oekostrom_direkt",
+    "supplier": "Energie AG",
+    "tariff_name": "Ökostrom Direkt",
+    "pages": 2,
+    "extraction": {
+      "supplier": "Energie AG Vertrieb GmbH",
+      "tariff_name": "Ökostrom Direkt",
+      "valid_from": "01.01.2026",
+      "pricing_model": "Float/ÖSPI",
+      "arbeitspreis": {
+        "value": 19.56,
+        "unit": "ct/kWh",
+        "tax_basis": "brutto",
+        "source_page": 1,
+        "source_text": "19,56 Cent / kWh brutto",
+        "status": "verified",
+        "verification_note": null
+      },
+      "grundpreis": {
+        "value": 7.26,
+        "unit": "€/Monat",
+        "tax_basis": "brutto",
+        "source_page": 1,
+        "source_text": "7,26 € /Monat brutto",
+        "status": "verified",
+        "verification_note": null
+      },
+      "preisgarantie_monate": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "source_text": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "mindestvertragsdauer_monate": {
+        "value": 12,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "source_page": 1,
+        "source_text": "12-monatige Vertragsbindung",
+        "status": "verified",
+        "verification_note": null
+      },
+      "neukundenbonus": {
+        "value": 60,
+        "unit": "Wochen",
+        "tax_basis": "unknown",
+        "source_page": 1,
+        "source_text": "abzüglich 60 Gratistage* für Ihre Vertragsbindung",
+        "status": "verified",
+        "verification_note": null
+      },
+      "gratismonate": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "source_text": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "kuendigungsfrist_wochen": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "source_text": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "raw_warnings": []
+    },
+    "metrics": {
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "ttft_ms": 293.37,
+      "total_latency_ms": 17665.65,
+      "prompt_tokens": 2263,
+      "cached_tokens": 512,
+      "completion_tokens": 504,
+      "tokens_per_second": 29.01,
+      "retries": 0,
+      "validation_status": "ok"
+    }
+  },
+  {
+    "doc_id": "energieag_oekostrom_loyal",
+    "supplier": "Energie AG",
+    "tariff_name": "Ökostrom Loyal",
+    "pages": 2,
+    "extraction": {
+      "supplier": "Energie AG Oberösterreich Vertrieb GmbH",
+      "tariff_name": "Ökostrom Loyal",
+      "valid_from": "01.04.2025",
+      "pricing_model": "Float/ÖSPI",
+      "arbeitspreis": {
+        "value": 14.9,
+        "unit": "ct/kWh",
+        "tax_basis": "brutto",
+        "source_page": 1,
+        "source_text": "Arbeitspreis 14,90 Cent / kWh brutto",
+        "status": "needs_review",
+        "verification_note": "Quote not found verbatim on page 1."
+      },
+      "grundpreis": {
+        "value": 4.62,
+        "unit": "€/Monat",
+        "tax_basis": "brutto",
+        "source_page": 1,
+        "source_text": "Grundpreis 4,62 € /Monat brutto",
+        "status": "needs_review",
+        "verification_note": "Quote not found verbatim on page 1."
+      },
+      "preisgarantie_monate": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "source_text": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "mindestvertragsdauer_monate": {
+        "value": 12,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "source_page": 1,
+        "source_text": "Voraussetzung ist eine 12-monatige Vertragsbindung.",
+        "status": "verified",
+        "verification_note": null
+      },
+      "neukundenbonus": {
+        "value": 30,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "source_page": 1,
+        "source_text": "Ersparnis auf den Arbeitspreis: einmalig 30 Gratistage, entspricht 8,22 % – wir belohnen Ihre Treue.",
+        "status": "needs_review",
+        "verification_note": "Quote not found verbatim on page 1."
+      },
+      "gratismonate": {
+        "value": 30,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "source_page": 1,
+        "source_text": "Ersparnis auf den Arbeitspreis: einmalig 30 Gratistage, entspricht 8,22 % – wir belohnen Ihre Treue.",
+        "status": "needs_review",
+        "verification_note": "Quote not found verbatim on page 1."
+      },
+      "kuendigungsfrist_wochen": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "source_text": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "raw_warnings": []
+    },
+    "metrics": {
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "ttft_ms": 293.96,
+      "total_latency_ms": 20441.15,
+      "prompt_tokens": 2275,
+      "cached_tokens": 512,
+      "completion_tokens": 584,
+      "tokens_per_second": 28.99,
+      "retries": 0,
+      "validation_status": "ok"
+    }
+  },
+  {
+    "doc_id": "burgenland_energie_optima_aktiv_plus",
+    "supplier": "Burgenland Energie",
+    "tariff_name": "Strom Optima Aktiv+",
+    "pages": 4,
+    "extraction": {
+      "supplier": "BE Vertrieb GmbH & Co KG",
+      "tariff_name": "Strom Optima Aktiv+",
+      "valid_from": "15.12.2024",
+      "pricing_model": "Float/ÖSPI",
+      "arbeitspreis": {
+        "value": 35.995,
+        "unit": "ct/kWh",
+        "tax_basis": "brutto",
+        "source_page": 1,
+        "source_text": "Verbrauchspreis* in ct/kWh 35,9950 43,1940",
+        "status": "verified",
+        "verification_note": null
+      },
+      "grundpreis": {
+        "value": 793.3392,
+        "unit": "€/Jahr",
+        "tax_basis": "netto",
+        "source_page": 1,
+        "source_text": "Grundpreis** in Euro/Jahr 66,1116 79,3339",
+        "status": "needs_review",
+        "verification_note": "Extracted value 793.3392 does not match any number in source_text."
+      },
+      "preisgarantie_monate": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "source_text": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "mindestvertragsdauer_monate": {
+        "value": 0,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "source_page": 4,
+        "source_text": "Keine Vertragsbindung",
+        "status": "needs_review",
+        "verification_note": "Extracted value 0 does not match any number in source_text."
+      },
+      "neukundenbonus": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "source_text": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "gratismonate": {
+        "value": null,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "source_page": null,
+        "source_text": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "kuendigungsfrist_wochen": {
+        "value": 2,
+        "unit": "Wochen",
+        "tax_basis": "unknown",
+        "source_page": 1,
+        "source_text": "Der Energieliefervertrag wird auf unbestimmte Zeit abgeschlossen und kann unter Einhaltung einer Kündigungsfrist von zwei Wochen seitens des Kunden und unter Einhaltung einer Kündigungsfrist von acht Wochen seitens des Lieferanten schriftlich gekündigt werden.",
+        "status": "needs_review",
+        "verification_note": "Quote not found verbatim on page 1."
+      },
+      "raw_warnings": []
+    },
+    "metrics": {
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "ttft_ms": 795.08,
+      "total_latency_ms": 21942.88,
+      "prompt_tokens": 4820,
+      "cached_tokens": 512,
+      "completion_tokens": 588,
+      "tokens_per_second": 27.8,
+      "retries": 0,
+      "validation_status": "ok"
+    }
+  }
+]

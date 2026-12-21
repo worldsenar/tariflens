@@ -52,18 +52,22 @@ Full report & charts: [benchmarks/reports/contour1_report.md](benchmarks/reports
 *Honest takeaway:* On clean synthetic templates, regex is fast, free, and 100% accurate. On unseen real Austrian PDFs below, accuracy drops sharply.
 
 ### Stage 3b — Holdout Real Austrian PDFs (`real_at_holdout_v1`: 9 real PDFs / 6 suppliers / 63 fields)
-Strict holdout set (zero tuning of regex rules or LLM prompts). Full report & charts: [benchmarks/reports/real_pdfs_report.md](benchmarks/reports/real_pdfs_report.md).
+Strict holdout set (zero tuning of regex rules or LLM prompts). Measured on Colab **`NVIDIA L4` (`22 GB VRAM`, `bfloat16`, `vLLM`)**.  
+Full report & charts: [benchmarks/reports/real_pdfs_report.md](benchmarks/reports/real_pdfs_report.md).
 
-| Metric | Regex Baseline | Qwen3-4B (vLLM) |
+| Metric | Regex Baseline | Qwen3-4B (vLLM, L4) |
 |---|---:|---:|
-| Strict Field Accuracy (value + tax + status) | **47.6%** | Run `03_benchmark_ae_colab.ipynb` |
-| Value Accuracy (incl. `needs_review`) | **47.6%** | — |
-| `arbeitspreis` / `grundpreis` Strict Accuracy | **0.0% / 0.0%** | — |
-| `mindestvertragsdauer_monate` / `kuendigungsfrist_wochen` | **11.1% / 22.2%** | — |
-| Missing Field Detection (`not_present` F1) | **70.0%** | — |
-| Ambiguous Detection Rate (incl. real PDF typo!) | **0.0%** (`0/3`) | — |
-| Latency P50 / P95 (ms/doc) | **3.4 / 6.7 ms** | — |
-| Estimated Cost / 1,000 docs | **$0.00** | — |
+| Strict Field Accuracy (value + tax + status) | **47.6%** (`30/63`) | **61.9%** (`39/63`) |
+| Value Accuracy (incl. `needs_review`) | **47.6%** (`30/63`) | **87.3%** (`55/63`) |
+| `arbeitspreis` / `grundpreis` Strict Accuracy | **0.0% / 0.0%** | **55.6% / 66.7%** |
+| `mindestvertragsdauer_monate` / `kuendigungsfrist_wochen` | **11.1% / 22.2%** | **33.3% / 22.2%** |
+| Missing Field Detection (`not_present` F1) | **70.0%** | **90.2%** |
+| Ambiguous Detection Rate (incl. real PDF typo!) | **0.0%** (`0/3`) | **66.7%** (`2/3`) |
+| Status `verified` / `needs_review` / `extraction_failed` | `15.9% / 0.0% / 0.0%` | `31.8% / 31.8% / 0.0%` |
+| Latency P50 / P95 (ms/doc) | **3.4 / 6.7 ms** | **20,441.2 / 26,963.0 ms** (avg TTFT: `816.7 ms`) |
+| Estimated Cost / 1,000 docs (L4 @ `$0.80/h`) | **$0.00** | **$4.70** |
+
+*Key insight:* On synthetic templates, regex looks deceptively perfect (`100%`). On unseen real Austrian PDFs, **Qwen3-4B outperforms Regex by `+39.7 pp` in Value Accuracy (`87.3%` vs `47.6%`)** and catches **2/3 real ambiguities** (including the genuine Burgenland Energie supplier typo!), with `0.0%` JSON extraction failures — while Regex gets **`0.0%` on both `arbeitspreis` and `grundpreis`**. The main gap between `Strict (61.9%)` and `Value (87.3%)` is **16 correct values safely flagged as `needs_review`** by our independent Python Evidence Verifier (e.g., spelled-out German `"zwei Wochen"` / `"keine Vertragsbindung"` not containing the literal digits `2` or `0`).
 
 ### Stage 4 — Contour 2 Metadata-Filtered RAG (`intfloat/multilingual-e5-small`)
 Corpus: **10 docs | 19,218 words | ~27,866 tokens | 111 chunks** (ElWOG 2010, E-Control, 5 active 2026 AGBs, 1 expired 2023–2025 AGB, internal CRM policies, AT advisory manual).
@@ -137,6 +141,6 @@ Open [notebooks/03_benchmark_ae_colab.ipynb](notebooks/03_benchmark_ae_colab.ipy
 ---
 
 ## Known Limitations
-- `synthetic_at_v1` (`100%` regex) and RAG (`100% Recall@5`) evaluations are measured on the synthetic Austrian corpus; on the unseen `real_at_holdout_v1` set (9 real PDFs), regex drops to `47.6%` overall and `0.0%` on `arbeitspreis`/`grundpreis`. Real `Qwen3-4B` holdout numbers will be published after running `03_benchmark_ae_colab.ipynb`.
+- On `real_at_holdout_v1` (9 real Austrian PDFs, measured on Colab `NVIDIA L4`), `Qwen3-4B` reaches `87.3%` value accuracy (`61.9%` strict) vs `47.6%` for Regex, while `0.0%` extraction failures occurred. Synthetic `contour1_llm` and `Matrix A–E` GPU numbers are still pending a dedicated Colab run (the GitHub repository is currently private, so Colab cannot `git clone` it without a token or making it public).
 - Matrix `A–E` and `4K → 32K` scaling runners are verified offline with a deterministic mock; GPU numbers will be published after running `03_benchmark_ae_colab.ipynb`.
 - No OCR, fine-tuning, or frontend UI (intentionally excluded to keep scope focused).
