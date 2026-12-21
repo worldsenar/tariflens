@@ -4,7 +4,7 @@
 
 *An evidence-grounded document intelligence and regulatory decision-support pipeline for Austrian electricity tariffs (`Preisblatt` / `Tarifblatt`, **20% USt**, **ElWOG 2010 / E-Control**), combining structured LLM extraction, deterministic verification and annual cost calculation, metadata-filtered RAG, and GPU inference optimization with vLLM.*
 
-> **Status:** Stages 1–6 implemented locally (all tests passing without GPU). Ready for one unified Colab GPU run in [notebooks/03_benchmark_ae_colab.ipynb](notebooks/03_benchmark_ae_colab.ipynb) to populate real `Qwen3-4B` vs `Regex` and `Matrix A–E` numbers.  
+> **Status:** Complete end-to-end Release 1 & Release 2 pipeline — **all GPU benchmarks executed on Colab `NVIDIA L4` (`22 GB VRAM`, `bfloat16`, `vLLM`)**.  
 > Full roadmap: [docs/PLAN.md](docs/PLAN.md).
 
 ---
@@ -37,19 +37,21 @@ TarifLens Comparison Report (AT, 20% USt, Jahresverbrauch: 3,500 kWh)
   - **WARM:** `cached_tokens = 5,312` (`99.4%`), `TTFT = 81.5 ms`, `28.1 tok/s` → **`12.09×` TTFT speedup**
 - Structured JSON extraction + Python quote check: valid JSON, **5/5 fields** with `quote_in_doc=True` (`TTFT = 85.0 ms`, `30.1 tok/s`).
 
-### Stage 3 — Contour 1 `Regex Baseline` (`synthetic_at_v1`: 24 pairs / 48 PDFs / 336 fields)
-| Metric | Regex Baseline | Qwen3-4B (vLLM) |
+### Stage 3 — Contour 1 Synthetic (`synthetic_at_v1`: 24 pairs / 48 PDFs / 336 fields)
+| Metric | Regex Baseline | Qwen3-4B (vLLM, L4) |
 |---|---:|---:|
-| Field-level Accuracy | **100.0%** | Run `03_benchmark_ae_colab.ipynb` |
-| Missing Field Detection (`not_present` F1) | **100.0%** | — |
-| Ambiguous Detection Rate | **100.0%** | — |
-| Zero-Diff Accuracy (`netto↔brutto`, `€/M↔€/Y`, layout shift) | **100.0%** | — |
-| Change Detection Accuracy | **87.5%** | — |
-| Latency P50 / P95 (ms/doc) | **0.4 / 0.6 ms** | — |
-| Estimated Cost / 1,000 docs | **$0.00** | — |
+| Field-level Accuracy | **100.0%** | **99.1%** (`333/336`) |
+| Missing Field Detection (`not_present` F1) | **100.0%** | **100.0%** |
+| Ambiguous Detection Rate | **100.0%** (`2/2`) | **50.0%** (`1/2`) |
+| Zero-Diff Accuracy (`netto↔brutto`, `€/M↔€/Y`, layout shift) | **100.0%** | **100.0%** (`5/5`) |
+| Change Detection Accuracy | **87.5%** | **91.7%** |
+| Missed Material Changes | **0** | **2** |
+| Cached Prompt Token Ratio | — | **66.9%** (`24,256 / 36,237`) |
+| Latency P50 / P95 (ms/doc) | **0.4 / 0.6 ms** | **17,895.4 / 18,875.2 ms** (avg TTFT: `71.9 ms`) |
+| Estimated Cost / 1,000 docs (L4 @ `$0.80/h`) | **$0.00** | **$3.99** |
 
 Full report & charts: [benchmarks/reports/contour1_report.md](benchmarks/reports/contour1_report.md).  
-*Honest takeaway:* On clean synthetic templates, regex is fast, free, and 100% accurate. On unseen real Austrian PDFs below, accuracy drops sharply.
+*Honest takeaway:* On clean synthetic templates, regex is fast, free, and 100% accurate — `Qwen3-4B` hits `99.1%` (only 2 `false_review_flag` where value `12` was correct + 1 `missed_ambiguous`). On unseen real Austrian PDFs below, the gap flips dramatically.
 
 ### Stage 3b — Holdout Real Austrian PDFs (`real_at_holdout_v1`: 9 real PDFs / 6 suppliers / 63 fields)
 Strict holdout set (zero tuning of regex rules or LLM prompts). Measured on Colab **`NVIDIA L4` (`22 GB VRAM`, `bfloat16`, `vLLM`)**.  
@@ -82,6 +84,33 @@ Corpus: **10 docs | 19,218 words | ~27,866 tokens | 111 chunks** (ElWOG 2010, E-
 | Avg Latency (`cold` → `Retrieval Cache`) | **18.146 ms → 0.025 ms** (`100%` hit on repeat) |
 
 Full report: [benchmarks/reports/rag_eval_report.md](benchmarks/reports/rag_eval_report.md).
+
+### Stage 5 — Matrix `A–E` & Context Scaling (`NVIDIA L4`, `22 GB VRAM`, `max_model_len=24,576`)
+Model: `Qwen/Qwen3-4B-Instruct-2507` | Embedder: `intfloat/multilingual-e5-small` | Full report & plots: [benchmarks/reports/ae_report.md](benchmarks/reports/ae_report.md).
+
+![Matrix A-E TTFT](benchmarks/reports/ae_ttft_by_scenario.png)
+![Context Scaling](benchmarks/reports/context_scaling_curve.png)
+
+| Config | Scenario | Prompt Tok | Cached Tok | Cached % | TTFT (ms) | Total (ms) | App Cache | Citation |
+|---|---|---:|---:|---:|---:|---:|:---:|:---:|
+| **A** (Full + No Prefix Cache) | `cold_new_query` / `warm` / `repeat` | `17,429–17,434` | `0` | `0.0%` | `4,285–4,638` | `9,596–11,318` | — | ✅ |
+| **B** (Full + Prefix Cache) | `cold_new_query` | `17,397` | `0` | `0.0%` | **`4,339.9`** | `10,994.5` | — | ✅ |
+| **B** (Full + Prefix Cache) | `warm_new_question` | `17,394` | `17,344` | **`99.7%`** | **`116.3`** (`37.3×`↑) | `5,424.9` | — | ✅ |
+| **B** (Full + Prefix Cache) | `repeated_query` | `17,397` | `17,344` | **`99.7%`** | **`109.9`** | `6,804.2` | — | ✅ |
+| **C** (RAG + No Prefix Cache) | `cold` / `warm` / `repeat` | `1,679–2,850` | `0` | `0.0%` | `298–542` | `3,878–6,073` | — | ✅ |
+| **D** (RAG + Prefix Cache) | `repeated_query` | `2,813` | `2,752` | **`97.8%`** | **`82.7`** | `5,607.9` | — | ✅ |
+| **E** (RAG + Prefix + App Cache) | `cold` / `warm` | `1,646–2,813` | `1,600–2,752` | **`97.2–97.8%`** | **`67.4–72.0`** | `4,050–5,596` | — | ✅ |
+| **E** (RAG + Prefix + App Cache) | `repeated_query` | `0` | `0` | **`100.0%`** | **`0.1 ms`** | **`0.1 ms`** | ✅ | ✅ |
+
+**Context Scaling (`4K → 32K`, cold prefill on `L4`, `max_model_len=24,576`):**
+- `7,011` prompt tokens → **TTFT `1,341.9 ms`**, Total `5,761.9 ms`, `27.1 tok/s`, Citation ✅
+- `13,898` prompt tokens → **TTFT `3,206.0 ms`**, Total `8,105.7 ms`, `24.5 tok/s`, Citation ✅
+- `target 16,000` (~`27.8K` actual prompt tokens) & `target 32,000` → **`oom_or_context_limit`** (exceeds `24,576` token context limit on 22 GB `L4`).
+
+**When each architecture wins (measured):**
+- **Cold / unique documents:** **RAG (`C/D`)** cuts prompt tokens by **6–10×** and TTFT by **8.6–14.4×** (`298–542 ms` vs `4,285–4,638 ms`).
+- **Same static corpus, many different questions:** **Full Context + Prefix Cache (`B`)** achieves **`99.7%` KV cache hit** and **`37.3×` TTFT speedup** (`4,339.9 → 116.3 ms`) — nearly matching RAG's TTFT until context exceeds VRAM/model limits.
+- **Repeated identical queries:** **RAG + Prefix + App Cache (`E`)** serves answers in **`0.1 ms`** with **`0` LLM tokens**.
 
 ---
 
@@ -141,6 +170,5 @@ Open [notebooks/03_benchmark_ae_colab.ipynb](notebooks/03_benchmark_ae_colab.ipy
 ---
 
 ## Known Limitations
-- On `real_at_holdout_v1` (9 real Austrian PDFs, measured on Colab `NVIDIA L4`), `Qwen3-4B` reaches `87.3%` value accuracy (`61.9%` strict) vs `47.6%` for Regex, while `0.0%` extraction failures occurred. Synthetic `contour1_llm` and `Matrix A–E` GPU numbers are still pending a dedicated Colab run (the GitHub repository is currently private, so Colab cannot `git clone` it without a token or making it public).
-- Matrix `A–E` and `4K → 32K` scaling runners are verified offline with a deterministic mock; GPU numbers will be published after running `03_benchmark_ae_colab.ipynb`.
-- No OCR, fine-tuning, or frontend UI (intentionally excluded to keep scope focused).
+- Synthetic `contour1_llm` (48 PDFs), holdout `real_at_holdout_v1` (9 real Austrian PDFs), and `Matrix A–E` + `4K → 32K` scaling are all measured on Colab `NVIDIA L4` (`22 GB VRAM`). Remaining limitations: small real holdout sample size (`9` PDFs, `6` suppliers), `max_model_len=24,576` cap on a single `L4` (blocking `>24.5K` token full-context prompts), and no OCR / fine-tuning / frontend UI (intentionally excluded to keep scope focused).
+- Note on `run_ae.py`: with `L4` (`max_model_len=24,576`), the `A–E` matrix was run with `--full-context-words 7000` (`~17.4K` prompt tokens) so Full Context fits comfortably inside VRAM alongside KV cache.

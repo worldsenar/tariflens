@@ -1,0 +1,113 @@
+{
+  "benchmark_run_id": 3,
+  "extractor_kind": "llm",
+  "extractor_name": "llm:Qwen/Qwen3-4B-Instruct-2507",
+  "prompt_version": "at-extract-v1.0",
+  "market": "AT",
+  "vat_rate": 0.2,
+  "pair_count": 24,
+  "doc_count": 48,
+  "field_count": 336,
+  "field_accuracy": 0.9911,
+  "missing_field_precision": 1.0,
+  "missing_field_recall": 1.0,
+  "missing_field_f1": 1.0,
+  "ambiguous_total": 2,
+  "ambiguous_detected": 1,
+  "ambiguous_detection_rate": 0.5,
+  "zero_diff_total": 5,
+  "zero_diff_correct": 5,
+  "zero_diff_accuracy": 1.0,
+  "change_detection_accuracy": 0.9167,
+  "missed_material_changes": 2,
+  "auto_processed_rate": 0.3333,
+  "needs_review_rate": 0.6667,
+  "avg_latency_ms": 17939.43,
+  "p50_latency_ms": 17895.42,
+  "p95_latency_ms": 18875.17,
+  "avg_ttft_ms": 71.91,
+  "total_input_tokens": 36237,
+  "total_cached_tokens": 24256,
+  "cached_token_ratio": 0.6694,
+  "total_output_tokens": 25521,
+  "estimated_cost_per_1000_docs_usd": 3.987,
+  "accuracy_by_field": {
+    "arbeitspreis": 0.9792,
+    "grundpreis": 1.0,
+    "preisgarantie_monate": 0.9583,
+    "mindestvertragsdauer_monate": 1.0,
+    "neukundenbonus": 1.0,
+    "gratismonate": 1.0,
+    "kuendigungsfrist_wochen": 1.0
+  },
+  "accuracy_by_template": {
+    "classic_table": 0.994,
+    "compact_two_page_card": 1.0,
+    "prose_list": 1.0,
+    "two_column_footnotes": 0.9592
+  },
+  "error_reason_counts": {
+    "false_review_flag": 2,
+    "missed_ambiguous": 1
+  },
+  "error_count": 3,
+  "sample_errors": [
+    {
+      "doc_id": "at_pair_14_v1",
+      "template": "two_column_footnotes",
+      "field_name": "preisgarantie_monate",
+      "expected": {
+        "value": 12,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "status": "verified"
+      },
+      "predicted": {
+        "value": 12,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "status": "needs_review",
+        "verification_note": "Extracted value 12 does not match any number in source_text."
+      },
+      "reason": "false_review_flag"
+    },
+    {
+      "doc_id": "at_pair_16_v2",
+      "template": "classic_table",
+      "field_name": "arbeitspreis",
+      "expected": {
+        "value": 17.0,
+        "unit": "ct/kWh",
+        "tax_basis": "brutto",
+        "status": "ambiguous"
+      },
+      "predicted": {
+        "value": 17.0,
+        "unit": "ct/kWh",
+        "tax_basis": "brutto",
+        "status": "verified",
+        "verification_note": null
+      },
+      "reason": "missed_ambiguous"
+    },
+    {
+      "doc_id": "at_pair_23_v2",
+      "template": "two_column_footnotes",
+      "field_name": "preisgarantie_monate",
+      "expected": {
+        "value": 12,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "status": "verified"
+      },
+      "predicted": {
+        "value": 12,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "status": "needs_review",
+        "verification_note": "Extracted value 12 does not match any number in source_text."
+      },
+      "reason": "false_review_flag"
+    }
+  ]
+}
