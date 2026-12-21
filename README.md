@@ -49,7 +49,21 @@ TarifLens Comparison Report (AT, 20% USt, Jahresverbrauch: 3,500 kWh)
 | Estimated Cost / 1,000 docs | **$0.00** | — |
 
 Full report & charts: [benchmarks/reports/contour1_report.md](benchmarks/reports/contour1_report.md).  
-*Honest takeaway:* On clean synthetic templates, regex is fast, free, and 100% accurate. The real `Regex vs. LLM` gap must be measured on holdout real Austrian PDFs placed in `datasets/real_pdfs/`.
+*Honest takeaway:* On clean synthetic templates, regex is fast, free, and 100% accurate. On unseen real Austrian PDFs below, accuracy drops sharply.
+
+### Stage 3b — Holdout Real Austrian PDFs (`real_at_holdout_v1`: 9 real PDFs / 6 suppliers / 63 fields)
+Strict holdout set (zero tuning of regex rules or LLM prompts). Full report & charts: [benchmarks/reports/real_pdfs_report.md](benchmarks/reports/real_pdfs_report.md).
+
+| Metric | Regex Baseline | Qwen3-4B (vLLM) |
+|---|---:|---:|
+| Strict Field Accuracy (value + tax + status) | **47.6%** | Run `03_benchmark_ae_colab.ipynb` |
+| Value Accuracy (incl. `needs_review`) | **47.6%** | — |
+| `arbeitspreis` / `grundpreis` Strict Accuracy | **0.0% / 0.0%** | — |
+| `mindestvertragsdauer_monate` / `kuendigungsfrist_wochen` | **11.1% / 22.2%** | — |
+| Missing Field Detection (`not_present` F1) | **70.0%** | — |
+| Ambiguous Detection Rate (incl. real PDF typo!) | **0.0%** (`0/3`) | — |
+| Latency P50 / P95 (ms/doc) | **3.4 / 6.7 ms** | — |
+| Estimated Cost / 1,000 docs | **$0.00** | — |
 
 ### Stage 4 — Contour 2 Metadata-Filtered RAG (`intfloat/multilingual-e5-small`)
 Corpus: **10 docs | 19,218 words | ~27,866 tokens | 111 chunks** (ElWOG 2010, E-Control, 5 active 2026 AGBs, 1 expired 2023–2025 AGB, internal CRM policies, AT advisory manual).
@@ -123,6 +137,6 @@ Open [notebooks/03_benchmark_ae_colab.ipynb](notebooks/03_benchmark_ae_colab.ipy
 ---
 
 ## Known Limitations
-- Current Contour 1 (`100%` regex) and RAG (`100% Recall@5`) evaluations are measured on the synthetic Austrian corpus; real holdout PDFs should be added to `datasets/real_pdfs/` before drawing final production conclusions.
+- `synthetic_at_v1` (`100%` regex) and RAG (`100% Recall@5`) evaluations are measured on the synthetic Austrian corpus; on the unseen `real_at_holdout_v1` set (9 real PDFs), regex drops to `47.6%` overall and `0.0%` on `arbeitspreis`/`grundpreis`. Real `Qwen3-4B` holdout numbers will be published after running `03_benchmark_ae_colab.ipynb`.
 - Matrix `A–E` and `4K → 32K` scaling runners are verified offline with a deterministic mock; GPU numbers will be published after running `03_benchmark_ae_colab.ipynb`.
 - No OCR, fine-tuning, or frontend UI (intentionally excluded to keep scope focused).

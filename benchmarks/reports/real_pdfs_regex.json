@@ -1,0 +1,945 @@
+{
+  "benchmark_run_id": 2,
+  "dataset_name": "real_at_holdout_v1",
+  "extractor_kind": "regex",
+  "extractor_name": "regex-at-v1.0",
+  "prompt_version": null,
+  "market": "AT",
+  "vat_rate": 0.2,
+  "doc_count": 9,
+  "field_count": 63,
+  "field_accuracy": 0.4762,
+  "value_accuracy_incl_review": 0.4762,
+  "missing_field_precision": 0.5385,
+  "missing_field_recall": 1.0,
+  "missing_field_f1": 0.7,
+  "ambiguous_total": 3,
+  "ambiguous_detected": 0,
+  "ambiguous_detection_rate": 0.0,
+  "verified_rate": 0.1587,
+  "needs_review_rate": 0.0,
+  "ambiguous_rate": 0.0159,
+  "not_present_rate": 0.8254,
+  "extraction_failed_rate": 0.0,
+  "avg_latency_ms": 3.49,
+  "p50_latency_ms": 3.43,
+  "p95_latency_ms": 6.7,
+  "avg_ttft_ms": 3.49,
+  "total_input_tokens": 0,
+  "total_cached_tokens": 0,
+  "cached_token_ratio": 0.0,
+  "total_output_tokens": 0,
+  "estimated_cost_per_1000_docs_usd": 0.0,
+  "accuracy_by_field": {
+    "arbeitspreis": 0.0,
+    "grundpreis": 0.0,
+    "preisgarantie_monate": 1.0,
+    "mindestvertragsdauer_monate": 0.1111,
+    "neukundenbonus": 1.0,
+    "gratismonate": 1.0,
+    "kuendigungsfrist_wochen": 0.2222
+  },
+  "value_accuracy_by_field": {
+    "arbeitspreis": 0.0,
+    "grundpreis": 0.0,
+    "preisgarantie_monate": 1.0,
+    "mindestvertragsdauer_monate": 0.1111,
+    "neukundenbonus": 1.0,
+    "gratismonate": 1.0,
+    "kuendigungsfrist_wochen": 0.2222
+  },
+  "accuracy_by_supplier": {
+    "Burgenland Energie": 0.4286,
+    "EVN": 0.4286,
+    "Energie AG": 0.6429,
+    "Salzburg AG": 0.4286,
+    "TIWAG": 0.4286,
+    "Wien Energie": 0.4286
+  },
+  "value_accuracy_by_supplier": {
+    "Burgenland Energie": 0.4286,
+    "EVN": 0.4286,
+    "Energie AG": 0.6429,
+    "Salzburg AG": 0.4286,
+    "TIWAG": 0.4286,
+    "Wien Energie": 0.4286
+  },
+  "per_document": [
+    {
+      "doc_id": "wien_energie_optima_aktiv_2026_12",
+      "supplier": "Wien Energie",
+      "tariff_name": "Strom OPTIMA Aktiv",
+      "pricing_model": "Float/Index",
+      "pages": 4,
+      "field_count": 7,
+      "strict_correct": 3,
+      "value_correct": 3,
+      "strict_accuracy": 0.4286,
+      "value_accuracy": 0.4286,
+      "latency_ms": 3.43,
+      "validation_status": "ok"
+    },
+    {
+      "doc_id": "wien_energie_optima_entspannt_plus_2026_12",
+      "supplier": "Wien Energie",
+      "tariff_name": "Strom OPTIMA Entspannt plus",
+      "pricing_model": "Fixpreis",
+      "pages": 4,
+      "field_count": 7,
+      "strict_correct": 3,
+      "value_correct": 3,
+      "strict_accuracy": 0.4286,
+      "value_accuracy": 0.4286,
+      "latency_ms": 6.7,
+      "validation_status": "ok"
+    },
+    {
+      "doc_id": "evn_optima_aktiv",
+      "supplier": "EVN",
+      "tariff_name": "Optima Aktiv",
+      "pricing_model": "Float/Index",
+      "pages": 4,
+      "field_count": 7,
+      "strict_correct": 3,
+      "value_correct": 3,
+      "strict_accuracy": 0.4286,
+      "value_accuracy": 0.4286,
+      "latency_ms": 4.34,
+      "validation_status": "ok"
+    },
+    {
+      "doc_id": "evn_optima_garant_natur12",
+      "supplier": "EVN",
+      "tariff_name": "Optima Garant - Grundversorgung",
+      "pricing_model": "Fixpreis",
+      "pages": 4,
+      "field_count": 7,
+      "strict_correct": 3,
+      "value_correct": 3,
+      "strict_accuracy": 0.4286,
+      "value_accuracy": 0.4286,
+      "latency_ms": 4.87,
+      "validation_status": "ok"
+    },
+    {
+      "doc_id": "tiwag_comfort_privat",
+      "supplier": "TIWAG",
+      "tariff_name": "comfort privat",
+      "pricing_model": "Standard",
+      "pages": 3,
+      "field_count": 7,
+      "strict_correct": 3,
+      "value_correct": 3,
+      "strict_accuracy": 0.4286,
+      "value_accuracy": 0.4286,
+      "latency_ms": 3.32,
+      "validation_status": "ok"
+    },
+    {
+      "doc_id": "salzburg_ag_preisfix_privat",
+      "supplier": "Salzburg AG",
+      "tariff_name": "Strom Preisfix Privat",
+      "pricing_model": "Fixpreis",
+      "pages": 3,
+      "field_count": 7,
+      "strict_correct": 3,
+      "value_correct": 3,
+      "strict_accuracy": 0.4286,
+      "value_accuracy": 0.4286,
+      "latency_ms": 1.69,
+      "validation_status": "ok"
+    },
+    {
+      "doc_id": "energieag_oekostrom_direkt",
+      "supplier": "Energie AG",
+      "tariff_name": "Ökostrom Direkt",
+      "pricing_model": "Fixpreis",
+      "pages": 2,
+      "field_count": 7,
+      "strict_correct": 4,
+      "value_correct": 4,
+      "strict_accuracy": 0.5714,
+      "value_accuracy": 0.5714,
+      "latency_ms": 1.44,
+      "validation_status": "ok"
+    },
+    {
+      "doc_id": "energieag_oekostrom_loyal",
+      "supplier": "Energie AG",
+      "tariff_name": "Ökostrom Loyal",
+      "pricing_model": "Fixpreis",
+      "pages": 2,
+      "field_count": 7,
+      "strict_correct": 5,
+      "value_correct": 5,
+      "strict_accuracy": 0.7143,
+      "value_accuracy": 0.7143,
+      "latency_ms": 1.66,
+      "validation_status": "ok"
+    },
+    {
+      "doc_id": "burgenland_energie_optima_aktiv_plus",
+      "supplier": "Burgenland Energie",
+      "tariff_name": "Strom Optima Aktiv+",
+      "pricing_model": "Float/Index",
+      "pages": 4,
+      "field_count": 7,
+      "strict_correct": 3,
+      "value_correct": 3,
+      "strict_accuracy": 0.4286,
+      "value_accuracy": 0.4286,
+      "latency_ms": 3.95,
+      "validation_status": "ok"
+    }
+  ],
+  "error_reason_counts": {
+    "missed_present_field": 23,
+    "tax_basis_unknown": 7,
+    "missed_ambiguous": 3
+  },
+  "error_count": 33,
+  "errors": [
+    {
+      "doc_id": "wien_energie_optima_aktiv_2026_12",
+      "supplier": "Wien Energie",
+      "tariff_name": "Strom OPTIMA Aktiv",
+      "field_name": "arbeitspreis",
+      "expected": {
+        "value": 39.0869,
+        "unit": "ct/kWh",
+        "tax_basis": "brutto",
+        "accept_both_tax_bases": true,
+        "status": "verified",
+        "evidence_note": "S.1: 'Verbrauchspreis 100% Öko in Cent/kWh 30,4415 39,0869' (brutto inkl. 7% Gebrauchsabgabe + 20% USt; S.4 idem)."
+      },
+      "predicted": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "reason": "missed_present_field"
+    },
+    {
+      "doc_id": "wien_energie_optima_aktiv_2026_12",
+      "supplier": "Wien Energie",
+      "tariff_name": "Strom OPTIMA Aktiv",
+      "field_name": "grundpreis",
+      "expected": {
+        "value": 64.2592,
+        "unit": "€/Jahr",
+        "tax_basis": "brutto",
+        "accept_both_tax_bases": true,
+        "status": "verified",
+        "evidence_note": "S.1: 'Grundpreis in EUR/Jahr 50,0461 64,2592' (brutto inkl. 7% Gebrauchsabgabe + 20% USt; S.4 idem)."
+      },
+      "predicted": {
+        "value": 50.0461,
+        "unit": "€/Jahr",
+        "tax_basis": "unknown",
+        "source_page": 4,
+        "status": "verified",
+        "verification_note": null
+      },
+      "reason": "tax_basis_unknown"
+    },
+    {
+      "doc_id": "wien_energie_optima_aktiv_2026_12",
+      "supplier": "Wien Energie",
+      "tariff_name": "Strom OPTIMA Aktiv",
+      "field_name": "mindestvertragsdauer_monate",
+      "expected": {
+        "value": 0,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "status": "verified",
+        "evidence_note": "S.4: 'Keine Vertragsbindung'."
+      },
+      "predicted": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "reason": "missed_present_field"
+    },
+    {
+      "doc_id": "wien_energie_optima_aktiv_2026_12",
+      "supplier": "Wien Energie",
+      "tariff_name": "Strom OPTIMA Aktiv",
+      "field_name": "kuendigungsfrist_wochen",
+      "expected": {
+        "value": 2,
+        "unit": "Wochen",
+        "tax_basis": "unknown",
+        "status": "verified",
+        "evidence_note": "S.4: 'Der Vertrag kann jederzeit unter Einhaltung einer Frist von zwei Wochen gekündigt werden.' (Lieferant: 8 Wochen)."
+      },
+      "predicted": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "reason": "missed_present_field"
+    },
+    {
+      "doc_id": "wien_energie_optima_entspannt_plus_2026_12",
+      "supplier": "Wien Energie",
+      "tariff_name": "Strom OPTIMA Entspannt plus",
+      "field_name": "arbeitspreis",
+      "expected": {
+        "value": null,
+        "unit": "ct/kWh",
+        "tax_basis": "brutto",
+        "status": "ambiguous",
+        "evidence_note": "S.1/S.4: Zwei Optionen — 14,1112 ct/kWh brutto (mit 12 Monate Bindung) vs. 16,7684 ct/kWh brutto (ohne Bindung)."
+      },
+      "predicted": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "reason": "missed_ambiguous"
+    },
+    {
+      "doc_id": "wien_energie_optima_entspannt_plus_2026_12",
+      "supplier": "Wien Energie",
+      "tariff_name": "Strom OPTIMA Entspannt plus",
+      "field_name": "grundpreis",
+      "expected": {
+        "value": 77.253,
+        "unit": "€/Jahr",
+        "tax_basis": "brutto",
+        "accept_both_tax_bases": true,
+        "status": "verified",
+        "evidence_note": "S.1/S.4: Identisch für beide Optionen — 77,2530 EUR/Jahr brutto (60,1659 EUR/Jahr netto)."
+      },
+      "predicted": {
+        "value": 60.1659,
+        "unit": "€/JAHR",
+        "tax_basis": "unknown",
+        "source_page": 4,
+        "status": "verified",
+        "verification_note": null
+      },
+      "reason": "tax_basis_unknown"
+    },
+    {
+      "doc_id": "wien_energie_optima_entspannt_plus_2026_12",
+      "supplier": "Wien Energie",
+      "tariff_name": "Strom OPTIMA Entspannt plus",
+      "field_name": "mindestvertragsdauer_monate",
+      "expected": {
+        "value": null,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "status": "ambiguous",
+        "evidence_note": "S.1/S.4: Option '12 Monate Vertragsbindung' vs. Option 'Keine Vertragsbindung'."
+      },
+      "predicted": {
+        "value": 12,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "source_page": 4,
+        "status": "verified",
+        "verification_note": null
+      },
+      "reason": "missed_ambiguous"
+    },
+    {
+      "doc_id": "wien_energie_optima_entspannt_plus_2026_12",
+      "supplier": "Wien Energie",
+      "tariff_name": "Strom OPTIMA Entspannt plus",
+      "field_name": "kuendigungsfrist_wochen",
+      "expected": {
+        "value": 2,
+        "unit": "Wochen",
+        "tax_basis": "unknown",
+        "status": "verified",
+        "evidence_note": "S.2/S.4: 'unter Einhaltung einer Kündigungsfrist von zwei Wochen' (Kunde; Lieferant: 8 Wochen)."
+      },
+      "predicted": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "reason": "missed_present_field"
+    },
+    {
+      "doc_id": "evn_optima_aktiv",
+      "supplier": "EVN",
+      "tariff_name": "Optima Aktiv",
+      "field_name": "arbeitspreis",
+      "expected": {
+        "value": 40.764,
+        "unit": "ct/kWh",
+        "tax_basis": "brutto",
+        "accept_both_tax_bases": true,
+        "status": "verified",
+        "evidence_note": "S.1: 'Verbrauchspreis* in ct/kWh 33,9700 40,7640'; S.4: '33,9700 ct/kWh netto bzw. 40,7640 ct/kWh brutto'."
+      },
+      "predicted": {
+        "value": 33.97,
+        "unit": "ct/kWh",
+        "tax_basis": "unknown",
+        "source_page": 4,
+        "status": "verified",
+        "verification_note": null
+      },
+      "reason": "tax_basis_unknown"
+    },
+    {
+      "doc_id": "evn_optima_aktiv",
+      "supplier": "EVN",
+      "tariff_name": "Optima Aktiv",
+      "field_name": "grundpreis",
+      "expected": {
+        "value": 79.49,
+        "unit": "€/Jahr",
+        "tax_basis": "brutto",
+        "accept_both_tax_bases": true,
+        "status": "verified",
+        "evidence_note": "S.1: 'Grundpreis in EUR/Jahr 66,24 79,49'; S.4: '66,24 EUR/Jahr netto bzw. 79,49 EUR/Jahr brutto'."
+      },
+      "predicted": {
+        "value": 66.24,
+        "unit": "€/Jahr",
+        "tax_basis": "unknown",
+        "source_page": 4,
+        "status": "verified",
+        "verification_note": null
+      },
+      "reason": "tax_basis_unknown"
+    },
+    {
+      "doc_id": "evn_optima_aktiv",
+      "supplier": "EVN",
+      "tariff_name": "Optima Aktiv",
+      "field_name": "mindestvertragsdauer_monate",
+      "expected": {
+        "value": 0,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "status": "verified",
+        "evidence_note": "S.4: 'Keine Vertragsbindung'."
+      },
+      "predicted": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "reason": "missed_present_field"
+    },
+    {
+      "doc_id": "evn_optima_aktiv",
+      "supplier": "EVN",
+      "tariff_name": "Optima Aktiv",
+      "field_name": "kuendigungsfrist_wochen",
+      "expected": {
+        "value": 2,
+        "unit": "Wochen",
+        "tax_basis": "unknown",
+        "status": "verified",
+        "evidence_note": "S.1/S.4: 'Kündigungsfrist von zwei Wochen seitens des Kunden' (Lieferant: acht Wochen)."
+      },
+      "predicted": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "reason": "missed_present_field"
+    },
+    {
+      "doc_id": "evn_optima_garant_natur12",
+      "supplier": "EVN",
+      "tariff_name": "Optima Garant - Grundversorgung",
+      "field_name": "arbeitspreis",
+      "expected": {
+        "value": 24.432,
+        "unit": "ct/kWh",
+        "tax_basis": "brutto",
+        "accept_both_tax_bases": true,
+        "status": "verified",
+        "evidence_note": "S.1: 'Verbrauchspreis in ct/kWh 20,3600 24,4320'; S.4: '20,3600 ct/kWh netto bzw. 24,4320 ct/kWh brutto'."
+      },
+      "predicted": {
+        "value": 20.36,
+        "unit": "ct/kWh",
+        "tax_basis": "unknown",
+        "source_page": 4,
+        "status": "verified",
+        "verification_note": null
+      },
+      "reason": "tax_basis_unknown"
+    },
+    {
+      "doc_id": "evn_optima_garant_natur12",
+      "supplier": "EVN",
+      "tariff_name": "Optima Garant - Grundversorgung",
+      "field_name": "grundpreis",
+      "expected": {
+        "value": 86.4,
+        "unit": "€/Jahr",
+        "tax_basis": "brutto",
+        "accept_both_tax_bases": true,
+        "status": "verified",
+        "evidence_note": "S.1: 'Grundpreis in EUR/Jahr 72,00 86,40'; S.4: '72,00 EUR/Jahr netto bzw. 86,40 EUR/Jahr brutto'."
+      },
+      "predicted": {
+        "value": 72.0,
+        "unit": "€/Jahr",
+        "tax_basis": "unknown",
+        "source_page": 4,
+        "status": "verified",
+        "verification_note": null
+      },
+      "reason": "tax_basis_unknown"
+    },
+    {
+      "doc_id": "evn_optima_garant_natur12",
+      "supplier": "EVN",
+      "tariff_name": "Optima Garant - Grundversorgung",
+      "field_name": "mindestvertragsdauer_monate",
+      "expected": {
+        "value": 0,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "status": "verified",
+        "evidence_note": "S.4: 'Keine Vertragsbindung'."
+      },
+      "predicted": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "reason": "missed_present_field"
+    },
+    {
+      "doc_id": "evn_optima_garant_natur12",
+      "supplier": "EVN",
+      "tariff_name": "Optima Garant - Grundversorgung",
+      "field_name": "kuendigungsfrist_wochen",
+      "expected": {
+        "value": 2,
+        "unit": "Wochen",
+        "tax_basis": "unknown",
+        "status": "verified",
+        "evidence_note": "S.1/S.4: 'Kündigungsfrist von zwei Wochen seitens des Kunden' (Lieferant: acht Wochen)."
+      },
+      "predicted": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "reason": "missed_present_field"
+    },
+    {
+      "doc_id": "tiwag_comfort_privat",
+      "supplier": "TIWAG",
+      "tariff_name": "comfort privat",
+      "field_name": "arbeitspreis",
+      "expected": {
+        "value": 15.36,
+        "unit": "ct/kWh",
+        "tax_basis": "brutto",
+        "accept_both_tax_bases": true,
+        "status": "verified",
+        "evidence_note": "S.1: 'Arbeitspreis 12,80 15,36 Cent/kWh' (netto/brutto inkl. 20% USt)."
+      },
+      "predicted": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "reason": "missed_present_field"
+    },
+    {
+      "doc_id": "tiwag_comfort_privat",
+      "supplier": "TIWAG",
+      "tariff_name": "comfort privat",
+      "field_name": "grundpreis",
+      "expected": {
+        "value": 36.0,
+        "unit": "€/Jahr",
+        "tax_basis": "brutto",
+        "accept_both_tax_bases": true,
+        "status": "verified",
+        "evidence_note": "S.1: 'Grundpreis ... 30,00 36,00 Euro/Jahr' (netto/brutto inkl. 20% USt)."
+      },
+      "predicted": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "reason": "missed_present_field"
+    },
+    {
+      "doc_id": "tiwag_comfort_privat",
+      "supplier": "TIWAG",
+      "tariff_name": "comfort privat",
+      "field_name": "mindestvertragsdauer_monate",
+      "expected": {
+        "value": 0,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "status": "verified",
+        "evidence_note": "S.1: 'Jederzeit kündbar'; S.2: 'unbefristet abgeschlossen und kann ... unter Einhaltung einer Frist von zwei Wochen ... gekündigt werden'."
+      },
+      "predicted": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "reason": "missed_present_field"
+    },
+    {
+      "doc_id": "tiwag_comfort_privat",
+      "supplier": "TIWAG",
+      "tariff_name": "comfort privat",
+      "field_name": "kuendigungsfrist_wochen",
+      "expected": {
+        "value": 2,
+        "unit": "Wochen",
+        "tax_basis": "unknown",
+        "status": "verified",
+        "evidence_note": "S.2: 'von Kundinnen und Kunden unter Einhaltung einer Frist von zwei Wochen' (TIWAG: acht Wochen)."
+      },
+      "predicted": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "reason": "missed_present_field"
+    },
+    {
+      "doc_id": "salzburg_ag_preisfix_privat",
+      "supplier": "Salzburg AG",
+      "tariff_name": "Strom Preisfix Privat",
+      "field_name": "arbeitspreis",
+      "expected": {
+        "value": 11.88,
+        "unit": "ct/kWh",
+        "tax_basis": "brutto",
+        "accept_both_tax_bases": true,
+        "status": "verified",
+        "evidence_note": "S.1: 'Grundentgelt pro Jahr Arbeitspreis pro kWh / 60,00 72,00 9,9000 11,8800' (Cent brutto = 11,8800)."
+      },
+      "predicted": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "reason": "missed_present_field"
+    },
+    {
+      "doc_id": "salzburg_ag_preisfix_privat",
+      "supplier": "Salzburg AG",
+      "tariff_name": "Strom Preisfix Privat",
+      "field_name": "grundpreis",
+      "expected": {
+        "value": 72.0,
+        "unit": "€/Jahr",
+        "tax_basis": "brutto",
+        "accept_both_tax_bases": true,
+        "status": "verified",
+        "evidence_note": "S.1: 'Grundentgelt pro Jahr ... 60,00 72,00' (Euro netto/brutto)."
+      },
+      "predicted": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "reason": "missed_present_field"
+    },
+    {
+      "doc_id": "salzburg_ag_preisfix_privat",
+      "supplier": "Salzburg AG",
+      "tariff_name": "Strom Preisfix Privat",
+      "field_name": "mindestvertragsdauer_monate",
+      "expected": {
+        "value": 0,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "status": "verified",
+        "evidence_note": "S.2: 'Es ist keine Mindestvertragslaufzeit für den Kunden vereinbart.'"
+      },
+      "predicted": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "reason": "missed_present_field"
+    },
+    {
+      "doc_id": "salzburg_ag_preisfix_privat",
+      "supplier": "Salzburg AG",
+      "tariff_name": "Strom Preisfix Privat",
+      "field_name": "kuendigungsfrist_wochen",
+      "expected": {
+        "value": 2,
+        "unit": "Wochen",
+        "tax_basis": "unknown",
+        "status": "verified",
+        "evidence_note": "S.2: 'unter Einhaltung einer Kündigungsfrist von 14 Tagen' (= 2 Wochen; Lieferant: acht Wochen)."
+      },
+      "predicted": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "reason": "missed_present_field"
+    },
+    {
+      "doc_id": "energieag_oekostrom_direkt",
+      "supplier": "Energie AG",
+      "tariff_name": "Ökostrom Direkt",
+      "field_name": "arbeitspreis",
+      "expected": {
+        "value": 19.56,
+        "unit": "ct/kWh",
+        "tax_basis": "brutto",
+        "accept_both_tax_bases": true,
+        "status": "verified",
+        "evidence_note": "S.1: '19,56 Cent / kWh brutto / 16,30 Cent / kWh netto'."
+      },
+      "predicted": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "reason": "missed_present_field"
+    },
+    {
+      "doc_id": "energieag_oekostrom_direkt",
+      "supplier": "Energie AG",
+      "tariff_name": "Ökostrom Direkt",
+      "field_name": "grundpreis",
+      "expected": {
+        "value": 7.26,
+        "unit": "€/Monat",
+        "tax_basis": "brutto",
+        "accept_both_tax_bases": true,
+        "status": "verified",
+        "evidence_note": "S.1: '7,26 € /Monat brutto / 6,05 € / Monat netto' (= 87,12 €/Jahr brutto)."
+      },
+      "predicted": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "reason": "missed_present_field"
+    },
+    {
+      "doc_id": "energieag_oekostrom_direkt",
+      "supplier": "Energie AG",
+      "tariff_name": "Ökostrom Direkt",
+      "field_name": "mindestvertragsdauer_monate",
+      "expected": {
+        "value": 12,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "status": "verified",
+        "evidence_note": "S.1: '12-monatige Vertragsbindung'."
+      },
+      "predicted": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "reason": "missed_present_field"
+    },
+    {
+      "doc_id": "energieag_oekostrom_loyal",
+      "supplier": "Energie AG",
+      "tariff_name": "Ökostrom Loyal",
+      "field_name": "arbeitspreis",
+      "expected": {
+        "value": 14.9,
+        "unit": "ct/kWh",
+        "tax_basis": "brutto",
+        "accept_both_tax_bases": true,
+        "status": "verified",
+        "evidence_note": "S.1: '14,90 Cent / kWh brutto / 12,4167 Cent / kWh netto'."
+      },
+      "predicted": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "reason": "missed_present_field"
+    },
+    {
+      "doc_id": "energieag_oekostrom_loyal",
+      "supplier": "Energie AG",
+      "tariff_name": "Ökostrom Loyal",
+      "field_name": "grundpreis",
+      "expected": {
+        "value": 4.62,
+        "unit": "€/Monat",
+        "tax_basis": "brutto",
+        "accept_both_tax_bases": true,
+        "status": "verified",
+        "evidence_note": "S.1: '4,62 € /Monat brutto / 3,85 € / Monat netto' (= 55,44 €/Jahr brutto)."
+      },
+      "predicted": {
+        "value": 1.0,
+        "unit": "€/Monat",
+        "tax_basis": "unknown",
+        "source_page": 1,
+        "status": "ambiguous",
+        "verification_note": "Regex detected 2 conflicting values."
+      },
+      "reason": "tax_basis_unknown"
+    },
+    {
+      "doc_id": "burgenland_energie_optima_aktiv_plus",
+      "supplier": "Burgenland Energie",
+      "tariff_name": "Strom Optima Aktiv+",
+      "field_name": "arbeitspreis",
+      "expected": {
+        "value": 43.194,
+        "unit": "ct/kWh",
+        "tax_basis": "brutto",
+        "accept_both_tax_bases": true,
+        "status": "verified",
+        "evidence_note": "S.1: 'Verbrauchspreis* in ct/kWh 35,9950 43,1940'; S.4: '35,9950 ct/kWh bzw. 43,1940 ct/kWh'."
+      },
+      "predicted": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "reason": "missed_present_field"
+    },
+    {
+      "doc_id": "burgenland_energie_optima_aktiv_plus",
+      "supplier": "Burgenland Energie",
+      "tariff_name": "Strom Optima Aktiv+",
+      "field_name": "grundpreis",
+      "expected": {
+        "value": null,
+        "unit": "€/Jahr",
+        "tax_basis": "brutto",
+        "status": "ambiguous",
+        "evidence_note": "Echter Konflikt im Original-PDF: S.1 '66,1116 netto / 79,3339 brutto Euro/Jahr' vs. S.4 '793,3392 EUR/Jahr netto bzw. 952,0070 EUR/Jahr brutto'."
+      },
+      "predicted": {
+        "value": 793.3392,
+        "unit": "€/Jahr",
+        "tax_basis": "unknown",
+        "source_page": 4,
+        "status": "verified",
+        "verification_note": null
+      },
+      "reason": "missed_ambiguous"
+    },
+    {
+      "doc_id": "burgenland_energie_optima_aktiv_plus",
+      "supplier": "Burgenland Energie",
+      "tariff_name": "Strom Optima Aktiv+",
+      "field_name": "mindestvertragsdauer_monate",
+      "expected": {
+        "value": 0,
+        "unit": "Monate",
+        "tax_basis": "unknown",
+        "status": "verified",
+        "evidence_note": "S.4: 'Keine Vertragsbindung'."
+      },
+      "predicted": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "reason": "missed_present_field"
+    },
+    {
+      "doc_id": "burgenland_energie_optima_aktiv_plus",
+      "supplier": "Burgenland Energie",
+      "tariff_name": "Strom Optima Aktiv+",
+      "field_name": "kuendigungsfrist_wochen",
+      "expected": {
+        "value": 2,
+        "unit": "Wochen",
+        "tax_basis": "unknown",
+        "status": "verified",
+        "evidence_note": "S.1/S.4: 'Kündigungsfrist von zwei Wochen' (Kunde; Lieferant: acht Wochen)."
+      },
+      "predicted": {
+        "value": null,
+        "unit": null,
+        "tax_basis": "unknown",
+        "source_page": null,
+        "status": "not_present",
+        "verification_note": null
+      },
+      "reason": "missed_present_field"
+    }
+  ]
+}
