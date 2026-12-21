@@ -97,7 +97,7 @@ Human Review Report + SQLite Analytics + JSONL Metrics
   - `WARM`: `cached_tokens = 5 312` (`99.4%`), `TTFT = 81.5 ms`, `28.1 tok/s` → **ускорение `TTFT` в `12.09×`**.
 - JSON-извлечение + Python-проверка цитат: валидный JSON без обёртки, **5/5 полей** с `quote_in_doc=True` (`TTFT = 85.0 ms`, `30.1 tok/s`).
 
-### Этап 2. Dataset Generator, Regex Baseline, LLM Extraction & Evidence Tracking (4–6 ч)
+### Этап 2. Dataset Generator, Regex Baseline, LLM Extraction & Evidence Tracking (4–6 ч) — ✅ ВЫПОЛНЕНО
 **Задачи:**
 1. **Полуавтоматический генератор датасета (`datasets/generator/`):**
    - Генерация эталонного `Ground Truth JSON` → рендеринг PDF по **4 разным шаблонам вёрстки** (классическая таблица, двухколоночный лист со сносками, текстово-списочный формат, двухстраничная карточка).
@@ -134,7 +134,10 @@ Human Review Report + SQLite Analytics + JSONL Metrics
 - генерируется воспроизводимый датасет с эталонным JSON;
 - отчёт сравнения V1/V2 с `Annual Cost Impact` и проверенными цитатами работает end-to-end.
 
-### Этап 3. Evaluation v1 & Storage (`SQLite` + `SQLAlchemy`) (3–5 ч) — ✅ Локальная часть готова (прогон LLM в Colab объединён с Этапом 5)
+### Этап 3. Evaluation v1 & Storage (`SQLite` + `SQLAlchemy`) (3–5 ч) — ✅ ВЫПОЛНЕНО
+**Фактические результаты прогона (Colab `NVIDIA L4`, `22 GB VRAM`, `bfloat16`, `vLLM`):**
+- `synthetic_at_v1` (24 пары / 48 PDF / 336 полей, [contour1_report.md](../benchmarks/reports/contour1_report.md)): `Regex` **100.0%** vs `Qwen3-4B` **99.1%** (`333/336`), `not_present` F1 **100.0%**, `cached_token_ratio` **66.9%**.
+- Holdout `real_at_holdout_v1` (9 реальных австрийских PDF / 6 поставщиков / 63 поля, [real_pdfs_report.md](../benchmarks/reports/real_pdfs_report.md)): `Qwen3-4B` **87.3%** Value Accuracy vs `Regex` **47.6%** (`+39.7 pp`), Strict Accuracy **61.9%** vs **47.6%**, `ambiguous` **2/3** vs **0/3**, `extraction_failed` **0.0%**.
 **Задачи:**
 - Схема `SQLite` через `SQLAlchemy` (`src/tariflens/storage/`): таблицы `documents`, `document_versions`, `extractions`, `comparison_results`, `benchmark_runs`, `inference_metrics`.
 - JSONL-логгер технических метрик (`request_id`, `model`, `prompt_version`, `input_tokens`, `cached_tokens`, `output_tokens`, `ttft_ms`, `total_latency_ms`, `tokens_per_second`, `validation_status`, `error_type`, `gpu_memory_mb`).
@@ -178,9 +181,14 @@ Human Review Report + SQLite Analytics + JSONL Metrics
 - измерены `Recall@5`, точность ссылок на параграфы и частота корректного отказа (`abstention`) на неразрешимых вопросах;
 - фильтрация метаданных покрыта unit-тестами.
 
-### Этап 5. Performance Engineering — Матрица A–E и масштабирование контекста (4–6 ч) — ✅ Код и Colab-ноутбук готовы (`notebooks/03_benchmark_ae_colab.ipynb`)
+### Этап 5. Performance Engineering — Матрица A–E и масштабирование контекста (4–6 ч) — ✅ ВЫПОЛНЕНО
+**Фактические результаты прогона (Colab `NVIDIA L4`, `22 GB VRAM`, `max_model_len=24,576`, [ae_report.md](../benchmarks/reports/ae_report.md)):**
+- **B (`Full Context + Prefix Cache`, `~17.4K` токенов):** `99.7%` KV cache hit и ускорение `TTFT` в **`37.3×`** (`4,339.9 → 116.3 ms`) на повторных вопросах к тому же корпусу.
+- **C/D (`RAG`, `1.6K–2.8K` токенов):** снижение промпт-токенов в **6–10×** и ускорение `TTFT` в **`8.6–14.4×`** на холодных документах (`298–542 ms` vs `4,285–4,638 ms`).
+- **E (`RAG + Prefix + App Cache`):** повторный идентичный запрос отдаётся за **`0.1 ms`** (`0` LLM-токенов).
+- Масштабирование `4K → 32K`: `7,011` токенов (`1,341.9 ms`), `13,898` токенов (`3,206.0 ms`); цели `16K` (`~27.8K` факт.) и `32K` → `oom_or_context_limit`.
 **Задачи:**
-- Подготовить `benchmarks/run.py`, `benchmarks/evaluate.py` и ноутбук `notebooks/02_benchmark.ipynb`.
+- Подготовить `benchmarks/run_ae.py`, `benchmarks/plot_ae.py` и ноутбук `notebooks/03_benchmark_ae_colab.ipynb`.
 - Прогнать полную **матрицу из 5 конфигураций**:
 
 | Эксперимент | Full Context | RAG | Prefix Cache | Application Cache |

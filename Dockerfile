@@ -17,7 +17,8 @@ COPY src ./src
 COPY datasets ./datasets
 COPY benchmarks ./benchmarks
 
-RUN pip install --no-cache-dir ".[generator,rag]"
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu \
+    && pip install --no-cache-dir ".[generator,rag]"
 
 EXPOSE 8000
 

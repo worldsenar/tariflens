@@ -1,5 +1,7 @@
 # TarifLens
 
+[![CI](https://github.com/worldsenar/tariflens/actions/workflows/ci.yml/badge.svg)](https://github.com/worldsenar/tariflens/actions/workflows/ci.yml)
+
 **Benchmarking Small Language Models for Austrian Energy Tariff Document Intelligence**
 
 *An evidence-grounded document intelligence and regulatory decision-support pipeline for Austrian electricity tariffs (`Preisblatt` / `Tarifblatt`, **20% USt**, **ElWOG 2010 / E-Control**), combining structured LLM extraction, deterministic verification and annual cost calculation, metadata-filtered RAG, and GPU inference optimization with vLLM.*
