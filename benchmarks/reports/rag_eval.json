@@ -1,0 +1,381 @@
+{
+  "embedder": "intfloat/multilingual-e5-small",
+  "index_version": "fabc17aaca60a321:intfloat/multilingual-e5-small",
+  "corpus_docs": 10,
+  "corpus_words": 19218,
+  "estimated_corpus_tokens": 27866,
+  "chunk_count": 111,
+  "index_build_ms": 12292.45,
+  "top_k": 5,
+  "min_score": 0.85,
+  "question_count": 20,
+  "answerable_count": 15,
+  "unanswerable_count": 5,
+  "recall_at_3": 1.0,
+  "recall_at_5": 1.0,
+  "mrr_at_5": 1.0,
+  "section_citation_hit_at_5": 1.0,
+  "metadata_leak_count": 0,
+  "abstention_recall_unanswerable": 1.0,
+  "false_abstention_rate": 0.0,
+  "abstention_accuracy": 1.0,
+  "answerable_score_range": [
+    0.8701,
+    0.9238
+  ],
+  "unanswerable_score_range": [
+    0.7933,
+    0.8419
+  ],
+  "avg_cold_latency_ms": 18.146,
+  "avg_cached_latency_ms": 0.025,
+  "cache_hit_rate": 1.0,
+  "details": [
+    {
+      "question_id": "q01",
+      "unanswerable": false,
+      "abstained": false,
+      "abstention_reason": null,
+      "best_raw_score": 0.908,
+      "top_docs": [
+        "elwog_2010_statutes",
+        "elwog_2010_statutes",
+        "elwog_2010_statutes",
+        "crm_policies_at",
+        "agb_wien_energie_2026"
+      ],
+      "top_sections": [
+        "§ 80 ElWOG 2010",
+        "§ 80 Abs. 2 ElWOG 2010",
+        "§ 77 ElWOG 2010",
+        "CRM-POL-07",
+        "WE26-§2 Preismodell, Preisgarantie und Preisanpassungen"
+      ],
+      "leaked_docs": []
+    },
+    {
+      "question_id": "q02",
+      "unanswerable": false,
+      "abstained": false,
+      "abstention_reason": null,
+      "best_raw_score": 0.899,
+      "top_docs": [
+        "elwog_2010_statutes",
+        "crm_policies_at",
+        "agb_evn_2026",
+        "at_tariff_advisory_manual",
+        "at_tariff_advisory_manual"
+      ],
+      "top_sections": [
+        "§ 80 Abs. 2 ElWOG 2010",
+        "CRM-POL-03",
+        "EVN26-§3 Vertragslaufzeit, Bindungsfrist und Kündigung",
+        "MAN-17",
+        "MAN-11"
+      ],
+      "leaked_docs": []
+    },
+    {
+      "question_id": "q03",
+      "unanswerable": false,
+      "abstained": false,
+      "abstention_reason": null,
+      "best_raw_score": 0.8701,
+      "top_docs": [
+        "elwog_2010_statutes"
+      ],
+      "top_sections": [
+        "§ 76 ElWOG 2010"
+      ],
+      "leaked_docs": []
+    },
+    {
+      "question_id": "q04",
+      "unanswerable": false,
+      "abstained": false,
+      "abstention_reason": null,
+      "best_raw_score": 0.9016,
+      "top_docs": [
+        "elwog_2010_statutes",
+        "at_tariff_advisory_manual",
+        "at_tariff_advisory_manual",
+        "at_tariff_advisory_manual",
+        "at_tariff_advisory_manual"
+      ],
+      "top_sections": [
+        "§ 77 ElWOG 2010",
+        "MAN-17",
+        "MAN-18",
+        "MAN-14",
+        "MAN-15"
+      ],
+      "leaked_docs": []
+    },
+    {
+      "question_id": "q05",
+      "unanswerable": false,
+      "abstained": false,
+      "abstention_reason": null,
+      "best_raw_score": 0.9015,
+      "top_docs": [
+        "econtrol_guidelines_at",
+        "at_tariff_advisory_manual",
+        "at_tariff_advisory_manual",
+        "at_tariff_advisory_manual",
+        "at_tariff_advisory_manual"
+      ],
+      "top_sections": [
+        "EC-01",
+        "MAN-08",
+        "MAN-14",
+        "MAN-02",
+        "MAN-44"
+      ],
+      "leaked_docs": []
+    },
+    {
+      "question_id": "q06",
+      "unanswerable": false,
+      "abstained": false,
+      "abstention_reason": null,
+      "best_raw_score": 0.8846,
+      "top_docs": [
+        "econtrol_guidelines_at",
+        "econtrol_guidelines_at",
+        "econtrol_guidelines_at",
+        "econtrol_guidelines_at",
+        "crm_policies_at"
+      ],
+      "top_sections": [
+        "EC-02",
+        "EC-04",
+        "EC-01",
+        "EC-06",
+        "CRM-POL-04"
+      ],
+      "leaked_docs": []
+    },
+    {
+      "question_id": "q07",
+      "unanswerable": false,
+      "abstained": false,
+      "abstention_reason": null,
+      "best_raw_score": 0.9238,
+      "top_docs": [
+        "econtrol_guidelines_at",
+        "crm_policies_at",
+        "agb_steiermark_float_2026"
+      ],
+      "top_sections": [
+        "EC-03",
+        "CRM-POL-05",
+        "ST26-§2 Preismodell, Preisgarantie und Preisanpassungen"
+      ],
+      "leaked_docs": []
+    },
+    {
+      "question_id": "q08",
+      "unanswerable": false,
+      "abstained": false,
+      "abstention_reason": null,
+      "best_raw_score": 0.9159,
+      "top_docs": [
+        "agb_wien_energie_2026",
+        "agb_wien_energie_2026",
+        "at_tariff_advisory_manual",
+        "agb_wien_energie_2026",
+        "at_tariff_advisory_manual"
+      ],
+      "top_sections": [
+        "WE26-§3 Vertragslaufzeit, Bindungsfrist und Kündigung",
+        "WE26-§1 Geltungsbereich und Vertragspartner",
+        "MAN-05",
+        "WE26-§2 Preismodell, Preisgarantie und Preisanpassungen",
+        "MAN-11"
+      ],
+      "leaked_docs": []
+    },
+    {
+      "question_id": "q09",
+      "unanswerable": false,
+      "abstained": false,
+      "abstention_reason": null,
+      "best_raw_score": 0.903,
+      "top_docs": [
+        "agb_wien_energie_2026",
+        "agb_wien_energie_2026",
+        "at_tariff_advisory_manual",
+        "agb_wien_energie_2026",
+        "at_tariff_advisory_manual"
+      ],
+      "top_sections": [
+        "WE26-§1 Geltungsbereich und Vertragspartner",
+        "WE26-§4 Neukundenbonus, Wechselbonus und Gratismonate",
+        "MAN-06",
+        "WE26-§2 Preismodell, Preisgarantie und Preisanpassungen",
+        "MAN-05"
+      ],
+      "leaked_docs": []
+    },
+    {
+      "question_id": "q10",
+      "unanswerable": false,
+      "abstained": false,
+      "abstention_reason": null,
+      "best_raw_score": 0.8864,
+      "top_docs": [
+        "agb_verbund_2026",
+        "agb_verbund_2026",
+        "agb_verbund_2026"
+      ],
+      "top_sections": [
+        "VB26-§1 Geltungsbereich und Vertragspartner",
+        "VB26-§4 Neukundenbonus, Wechselbonus und Gratismonate",
+        "VB26-§2 Preismodell, Preisgarantie und Preisanpassungen"
+      ],
+      "leaked_docs": []
+    },
+    {
+      "question_id": "q11",
+      "unanswerable": false,
+      "abstained": false,
+      "abstention_reason": null,
+      "best_raw_score": 0.9177,
+      "top_docs": [
+        "agb_steiermark_float_2026",
+        "agb_steiermark_float_2026",
+        "agb_steiermark_float_2026",
+        "at_tariff_advisory_manual",
+        "agb_steiermark_float_2026"
+      ],
+      "top_sections": [
+        "ST26-§1 Geltungsbereich und Vertragspartner",
+        "ST26-§4 Neukundenbonus, Wechselbonus und Gratismonate",
+        "ST26-§2 Preismodell, Preisgarantie und Preisanpassungen",
+        "MAN-47",
+        "ST26-§3 Vertragslaufzeit, Bindungsfrist und Kündigung"
+      ],
+      "leaked_docs": []
+    },
+    {
+      "question_id": "q12",
+      "unanswerable": false,
+      "abstained": false,
+      "abstention_reason": null,
+      "best_raw_score": 0.8826,
+      "top_docs": [
+        "crm_policies_at",
+        "crm_policies_at",
+        "crm_policies_at"
+      ],
+      "top_sections": [
+        "CRM-POL-01",
+        "CRM-POL-05",
+        "CRM-POL-02"
+      ],
+      "leaked_docs": []
+    },
+    {
+      "question_id": "q13",
+      "unanswerable": false,
+      "abstained": false,
+      "abstention_reason": null,
+      "best_raw_score": 0.8884,
+      "top_docs": [
+        "crm_policies_at",
+        "crm_policies_at"
+      ],
+      "top_sections": [
+        "CRM-POL-02",
+        "CRM-POL-08"
+      ],
+      "leaked_docs": []
+    },
+    {
+      "question_id": "q14",
+      "unanswerable": false,
+      "abstained": false,
+      "abstention_reason": null,
+      "best_raw_score": 0.9097,
+      "top_docs": [
+        "crm_policies_at",
+        "elwog_2010_statutes",
+        "agb_verbund_2026",
+        "agb_evn_2026",
+        "crm_policies_at"
+      ],
+      "top_sections": [
+        "CRM-POL-03",
+        "§ 80 Abs. 2 ElWOG 2010",
+        "VB26-§3 Vertragslaufzeit, Bindungsfrist und Kündigung",
+        "EVN26-§3 Vertragslaufzeit, Bindungsfrist und Kündigung",
+        "CRM-POL-07"
+      ],
+      "leaked_docs": []
+    },
+    {
+      "question_id": "q15",
+      "unanswerable": false,
+      "abstained": false,
+      "abstention_reason": null,
+      "best_raw_score": 0.9155,
+      "top_docs": [
+        "crm_policies_at"
+      ],
+      "top_sections": [
+        "CRM-POL-06"
+      ],
+      "leaked_docs": []
+    },
+    {
+      "question_id": "u01",
+      "unanswerable": true,
+      "abstained": true,
+      "abstention_reason": "below_similarity_threshold",
+      "best_raw_score": 0.8419,
+      "top_docs": [],
+      "top_sections": [],
+      "leaked_docs": []
+    },
+    {
+      "question_id": "u02",
+      "unanswerable": true,
+      "abstained": true,
+      "abstention_reason": "below_similarity_threshold",
+      "best_raw_score": 0.8334,
+      "top_docs": [],
+      "top_sections": [],
+      "leaked_docs": []
+    },
+    {
+      "question_id": "u03",
+      "unanswerable": true,
+      "abstained": true,
+      "abstention_reason": "no_chunks_match_metadata_filter",
+      "best_raw_score": null,
+      "top_docs": [],
+      "top_sections": [],
+      "leaked_docs": []
+    },
+    {
+      "question_id": "u04",
+      "unanswerable": true,
+      "abstained": true,
+      "abstention_reason": "below_similarity_threshold",
+      "best_raw_score": 0.8198,
+      "top_docs": [],
+      "top_sections": [],
+      "leaked_docs": []
+    },
+    {
+      "question_id": "u05",
+      "unanswerable": true,
+      "abstained": true,
+      "abstention_reason": "below_similarity_threshold",
+      "best_raw_score": 0.7933,
+      "top_docs": [],
+      "top_sections": [],
+      "leaked_docs": []
+    }
+  ]
+}

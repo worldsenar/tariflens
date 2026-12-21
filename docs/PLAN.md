@@ -134,7 +134,7 @@ Human Review Report + SQLite Analytics + JSONL Metrics
 - генерируется воспроизводимый датасет с эталонным JSON;
 - отчёт сравнения V1/V2 с `Annual Cost Impact` и проверенными цитатами работает end-to-end.
 
-### Этап 3. Evaluation v1 & Storage (`SQLite` + `SQLAlchemy`) (3–5 ч)
+### Этап 3. Evaluation v1 & Storage (`SQLite` + `SQLAlchemy`) (3–5 ч) — ✅ Локальная часть готова (прогон LLM в Colab объединён с Этапом 5)
 **Задачи:**
 - Схема `SQLite` через `SQLAlchemy` (`src/tariflens/storage/`): таблицы `documents`, `document_versions`, `extractions`, `comparison_results`, `benchmark_runs`, `inference_metrics`.
 - JSONL-логгер технических метрик (`request_id`, `model`, `prompt_version`, `input_tokens`, `cached_tokens`, `output_tokens`, `ttft_ms`, `total_latency_ms`, `tokens_per_second`, `validation_status`, `error_type`, `gpu_memory_mb`).
@@ -156,7 +156,12 @@ Human Review Report + SQLite Analytics + JSONL Metrics
 **Цель Релиза 2:** добавить второй контур (RAG с фильтрацией метаданных и отказом при отсутствии ответа), провести полный методологически чистый бенчмарк `A–E` + кривую масштабирования контекста, и упаковать проект в FastAPI + Docker.  
 **Ориентир по времени:** ~12–16 часов.
 
-### Этап 4. Regulatory & Policy RAG Corpus + Metadata Filtering (4–6 ч)
+### Этап 4. Regulatory & Policy RAG Corpus + Metadata Filtering (4–6 ч) — ✅ ВЫПОЛНЕНО
+**Фактические результаты (`intfloat/multilingual-e5-small`):**
+- Корпус `datasets/knowledge_base/`: **10 документов | 19 218 слов | ~27 866 токенов | 111 чанков**.
+- `Recall@3 / Recall@5`: **100.0% / 100.0%**, `MRR@5`: **1.000**, `Section Citation Hit@5`: **100.0%**.
+- `Metadata Leak Count`: **0**; `Abstention Accuracy` (`min_score=0.85`): **100.0%** (`0%` ложных отказов).
+- Задержка: `18.146 мс` (cold) → `0.025 мс` (`Retrieval Cache`).
 **Задачи:**
 - Собрать корпус базы знаний (`datasets/knowledge_base/`, суммарно ~25–30K токенов — достаточно для масштабирования `4K → 32K`):
   - выдержки из публичных австрийских AGB поставщиков (Wien Energie, Verbund, EVN, Energie Steiermark, KELAG и др.), **ElWOG 2010 (§ 80 / § 76)**, правила **E-Control** (`Widerspruchsrecht`, сроки уведомления);
@@ -173,7 +178,7 @@ Human Review Report + SQLite Analytics + JSONL Metrics
 - измерены `Recall@5`, точность ссылок на параграфы и частота корректного отказа (`abstention`) на неразрешимых вопросах;
 - фильтрация метаданных покрыта unit-тестами.
 
-### Этап 5. Performance Engineering — Матрица A–E и масштабирование контекста (4–6 ч)
+### Этап 5. Performance Engineering — Матрица A–E и масштабирование контекста (4–6 ч) — ✅ Код и Colab-ноутбук готовы (`notebooks/03_benchmark_ae_colab.ipynb`)
 **Задачи:**
 - Подготовить `benchmarks/run.py`, `benchmarks/evaluate.py` и ноутбук `notebooks/02_benchmark.ipynb`.
 - Прогнать полную **матрицу из 5 конфигураций**:
@@ -198,7 +203,7 @@ Human Review Report + SQLite Analytics + JSONL Metrics
 - все таблицы и графики автоматически сгенерированы из реальных запусков в Colab без придуманных чисел;
 - сформулированы честные выводы *«при каких условиях побеждает Full Context + Prefix Cache, при каких RAG, и когда нужен Application Cache»*.
 
-### Этап 6. Packaging — FastAPI, Docker & Portfolio README (3–4 ч)
+### Этап 6. Packaging — FastAPI, Docker & Portfolio README (3–4 ч) — ✅ ВЫПОЛНЕНО
 **Задачи:**
 - Тонкий FastAPI-слой (`src/tariflens/api/`):
   - `GET /health`

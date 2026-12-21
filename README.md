@@ -1,28 +1,69 @@
 # TarifLens
 
-**Benchmarking Small Language Models for Energy Tariff Document Intelligence**
+**Benchmarking Small Language Models for Austrian Energy Tariff Document Intelligence**
 
-*An evidence-grounded document intelligence and regulatory decision-support pipeline for Austrian electricity tariffs (`Preisblatt` / `Tarifblatt`, 20% USt, ElWOG 2010 / E-Control), combining structured LLM extraction, deterministic verification and cost calculation, metadata-filtered RAG, and GPU inference optimization with vLLM.*
+*An evidence-grounded document intelligence and regulatory decision-support pipeline for Austrian electricity tariffs (`Preisblatt` / `Tarifblatt`, **20% USt**, **ElWOG 2010 / E-Control**), combining structured LLM extraction, deterministic verification and annual cost calculation, metadata-filtered RAG, and GPU inference optimization with vLLM.*
 
-> **Status:** Stage 1 (Colab `vLLM` PoC on `NVIDIA L4`) — completed. Stage 2 (AT Dataset Generator, Parser & Cache, Regex Baseline, Evidence Tracking, Deterministic Diff & Cost Impact) — in progress.  
-> Full roadmap split into **Release 1** and **Release 2** is documented in [docs/PLAN.md](docs/PLAN.md).
+> **Status:** Stages 1–6 implemented locally (all tests passing without GPU). Ready for one unified Colab GPU run in [notebooks/03_benchmark_ae_colab.ipynb](notebooks/03_benchmark_ae_colab.ipynb) to populate real `Qwen3-4B` vs `Regex` and `Matrix A–E` numbers.  
+> Full roadmap: [docs/PLAN.md](docs/PLAN.md).
 
-## Stage 1 Verified Highlights (`NVIDIA L4`, `22 GB VRAM`, `bfloat16`)
+---
 
-- `vLLM` + `Qwen/Qwen3-4B-Instruct-2507` startup: **240.1 s** (`--enable-prefix-caching`, `--enable-prompt-tokens-details`).
-- Prefix Caching (`5,340` → `5,345` prompt tokens, new question on shared prefix):
+## Live Example: Annual Cost Impact (`at_pair_08`, `3,500 kWh`, `20% USt`)
+
+```text
+TarifLens Comparison Report (AT, 20% USt, Jahresverbrauch: 3,500 kWh)
+  V1: at_pair_08_v1.pdf | V2: at_pair_08_v2.pdf
+  Changes detected: True | Prüfung erforderlich: True
+  Normalized Field Diffs:
+    [Δ] arbeitspreis                 | V1=17.9 | V2=20.5 | delta=2.6 (ct/kWh (brutto))
+    [=] grundpreis                   | V1=54.0 | V2=54.0 | delta=0.0 (€/Jahr (brutto))
+    [Δ] gratismonate                 | V1=None | V2=1.0  | delta=None (Monate)
+  Annual Cost Impact (EUR brutto):
+    1. Jahr:   V1=680.50 € -> V2=711.71 € (Δ +31.21 €, +4.6%)
+    Recurring: V1=680.50 € -> V2=771.50 € (Δ +91.00 €, +13.4%)
+  Risk Flags:
+    - [HIGH] ARBEITSPREIS_INCREASE: Arbeitspreis steigt um +2.60 ct/kWh brutto (+14.5%).
+```
+
+---
+
+## Measured Results So Far
+
+### Stage 1 — Colab `vLLM` Feasibility (`NVIDIA L4`, `22 GB VRAM`, `bfloat16`)
+- Model startup (`Qwen/Qwen3-4B-Instruct-2507`): **240.1 s** (`--enable-prefix-caching`, `--enable-prompt-tokens-details`).
+- Prefix Caching (`5,340 → 5,345` prompt tokens, new question on shared prefix):
   - **COLD:** `cached_tokens = 0` (`0.0%`), `TTFT = 985.4 ms`, `28.8 tok/s`
   - **WARM:** `cached_tokens = 5,312` (`99.4%`), `TTFT = 81.5 ms`, `28.1 tok/s` → **`12.09×` TTFT speedup**
 - Structured JSON extraction + Python quote check: valid JSON, **5/5 fields** with `quote_in_doc=True` (`TTFT = 85.0 ms`, `30.1 tok/s`).
 
----
+### Stage 3 — Contour 1 `Regex Baseline` (`synthetic_at_v1`: 24 pairs / 48 PDFs / 336 fields)
+| Metric | Regex Baseline | Qwen3-4B (vLLM) |
+|---|---:|---:|
+| Field-level Accuracy | **100.0%** | Run `03_benchmark_ae_colab.ipynb` |
+| Missing Field Detection (`not_present` F1) | **100.0%** | — |
+| Ambiguous Detection Rate | **100.0%** | — |
+| Zero-Diff Accuracy (`netto↔brutto`, `€/M↔€/Y`, layout shift) | **100.0%** | — |
+| Change Detection Accuracy | **87.5%** | — |
+| Latency P50 / P95 (ms/doc) | **0.4 / 0.6 ms** | — |
+| Estimated Cost / 1,000 docs | **$0.00** | — |
 
-## Core Engineering Questions Evaluated
+Full report & charts: [benchmarks/reports/contour1_report.md](benchmarks/reports/contour1_report.md).  
+*Honest takeaway:* On clean synthetic templates, regex is fast, free, and 100% accurate. The real `Regex vs. LLM` gap must be measured on holdout real Austrian PDFs placed in `datasets/real_pdfs/`.
 
-1. **Regex vs. Small LLM (`Qwen3-4B`):** When is a deterministic parser enough, and where does an LLM justify its latency?
-2. **Trustworthy Extraction:** How does independent Python **Evidence Tracking** (`verified`, `needs_review`, `not_present`, `ambiguous`, `extraction_failed`) catch hallucinations behind valid Pydantic JSON?
-3. **Full Context + Prefix Cache vs. RAG (Matrix A–E):** Under which workload scenarios (cold corpus, warm corpus + new question, repeated query) and context sizes (`4K → 32K`) does `Full Context + Prefix Caching` outperform or lose to `RAG`?
-4. **Business Impact:** Translating tariff diffs into deterministic **Annual Cost Impact** (`Jahresverbrauch`, Austrian **20% USt**, `Gratismonate`, `Neukundenbonus`) and human-review flags.
+### Stage 4 — Contour 2 Metadata-Filtered RAG (`intfloat/multilingual-e5-small`)
+Corpus: **10 docs | 19,218 words | ~27,866 tokens | 111 chunks** (ElWOG 2010, E-Control, 5 active 2026 AGBs, 1 expired 2023–2025 AGB, internal CRM policies, AT advisory manual).
+
+| Metric | Value |
+|---|---:|
+| Recall@3 / Recall@5 | **100.0% / 100.0%** |
+| MRR@5 | **1.000** |
+| Section Citation Hit@5 | **100.0%** |
+| Metadata Leak Count (foreign supplier / expired AGB) | **0** |
+| Abstention Accuracy (`min_score=0.85`, 5 unanswerable / 15 answerable) | **100.0%** (`0%` false abstentions) |
+| Avg Latency (`cold` → `Retrieval Cache`) | **18.146 ms → 0.025 ms** (`100%` hit on repeat) |
+
+Full report: [benchmarks/reports/rag_eval_report.md](benchmarks/reports/rag_eval_report.md).
 
 ---
 
@@ -31,31 +72,57 @@
 ```text
 tariflens/
 ├── src/tariflens/
-│   ├── ingestion/     # PDF parsing (pdfplumber/PyMuPDF) & Document Cache
-│   ├── extraction/    # Regex baseline, vLLM client, Pydantic schemas, Evidence Tracking
-│   ├── retrieval/     # FAISS, Multilingual E5, metadata filtering, Retrieval Cache
-│   ├── pipeline/      # Orchestrated workflow, deterministic diff, rules, Annual Cost Impact
-│   ├── storage/       # SQLite + SQLAlchemy experiment store & JSONL metrics
-│   └── api/           # FastAPI endpoints (/analyze-diff, /impact, /health)
-├── datasets/          # Synthetic PDF+GT generator, holdout real PDFs, RAG knowledge base
-├── benchmarks/        # A–E benchmark runner, evaluator, generated plots & reports
-├── notebooks/         # 01_inference_poc.ipynb, 02_benchmark.ipynb (thin Colab runners)
+│   ├── ingestion/     # pdfplumber + PyMuPDF fallback & Document Cache
+│   ├── extraction/    # Pydantic schemas, Regex baseline, vLLM client, Evidence Verifier
+│   ├── retrieval/     # Section chunker, Multilingual E5, FAISS + IDSelectorArray, Retrieval Cache
+│   ├── pipeline/      # Normalizer (AT 20% USt), diff, risk rules, Annual Cost Impact
+│   ├── storage/       # SQLite + SQLAlchemy 2.0 (6 tables) & JSONL metrics logger
+│   └── api/           # FastAPI (/health, /analyze-diff, /impact)
+├── datasets/
+│   ├── generator/     # 4-template ReportLab Austrian Preisblatt generator (24 pairs)
+│   ├── ground_truth/  # Reference JSONs & manifest.json
+│   ├── real_pdfs/     # Holdout real Austrian PDFs (not used for prompt tuning)
+│   └── knowledge_base/# ElWOG 2010, E-Control, AGBs, CRM policies (~27.9K tokens)
+├── benchmarks/        # eval_contour1.py, report_contour1.py, eval_rag.py, run_ae.py, plot_ae.py
+├── notebooks/         # 01_inference_poc.ipynb, 02_eval_contour1_colab.ipynb, 03_benchmark_ae_colab.ipynb
 ├── tests/             # Local pytest suite (no GPU required)
-├── docs/              # PLAN.md and architecture notes
-├── pyproject.toml
-└── .env.example
+├── Dockerfile
+└── docker-compose.yml
 ```
 
 ---
 
-## Quick Start (Local Development & Tests)
+## Quick Start
 
+### Local Development & Tests (No GPU Required)
 ```bash
 python -m venv .venv
 # Windows PowerShell:
 .\.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
-pytest
+pip install -e ".[dev,generator,rag]"
+python -m datasets.generator.generate
+pytest -v
+ruff check src tests datasets benchmarks
 ```
 
-For GPU inference experiments in Google Colab, open `notebooks/01_inference_poc.ipynb`.
+### Run FastAPI Locally or with Docker
+```bash
+# Local:
+uvicorn tariflens.api.app:app --reload
+
+# Docker (CPU API only):
+docker compose up --build
+
+# Docker (API + local GPU vLLM profile):
+docker compose --profile gpu up --build
+```
+
+### Run All GPU Benchmarks in Google Colab
+Open [notebooks/03_benchmark_ae_colab.ipynb](notebooks/03_benchmark_ae_colab.ipynb) on an `L4`/`A100` runtime to run both **Contour 1 (`Regex vs Qwen3-4B`)** and **Matrix `A–E` + Context Scaling (`4K → 32K`)** in one session.
+
+---
+
+## Known Limitations
+- Current Contour 1 (`100%` regex) and RAG (`100% Recall@5`) evaluations are measured on the synthetic Austrian corpus; real holdout PDFs should be added to `datasets/real_pdfs/` before drawing final production conclusions.
+- Matrix `A–E` and `4K → 32K` scaling runners are verified offline with a deterministic mock; GPU numbers will be published after running `03_benchmark_ae_colab.ipynb`.
+- No OCR, fine-tuning, or frontend UI (intentionally excluded to keep scope focused).

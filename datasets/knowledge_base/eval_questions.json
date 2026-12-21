@@ -1,0 +1,182 @@
+[
+  {
+    "question_id": "q01",
+    "query": "Wie lange ist die gesetzliche Vorlaufzeit für Preisänderungen und die Widerspruchsfrist laut ElWOG 2010?",
+    "filters": {"supplier": "Wien Energie", "contract_type": "Fixpreis", "as_of_date": "2026-06-01"},
+    "expected_doc_ids": ["elwog_2010_statutes"],
+    "expected_sections": ["§ 80 ElWOG 2010"],
+    "forbidden_doc_ids": ["agb_wien_energie_2023_expired", "agb_verbund_2026", "agb_evn_2026"],
+    "unanswerable": false
+  },
+  {
+    "question_id": "q02",
+    "query": "Wie lange darf die maximale Bindungsfrist und Kündigungsfrist für Haushaltskunden in Österreich sein?",
+    "filters": {"supplier": "EVN", "contract_type": "Fixpreis", "as_of_date": "2026-06-01"},
+    "expected_doc_ids": ["elwog_2010_statutes"],
+    "expected_sections": ["§ 80 Abs. 2 ElWOG 2010"],
+    "forbidden_doc_ids": ["agb_wien_energie_2026", "agb_wien_energie_2023_expired", "agb_verbund_2026"],
+    "unanswerable": false
+  },
+  {
+    "question_id": "q03",
+    "query": "Welche Rechte haben Haushaltskunden bei der Grundversorgung und wie hoch darf eine Vorauszahlung maximal sein?",
+    "filters": {"as_of_date": "2026-06-01"},
+    "expected_doc_ids": ["elwog_2010_statutes"],
+    "expected_sections": ["§ 76 ElWOG 2010"],
+    "forbidden_doc_ids": ["agb_wien_energie_2023_expired"],
+    "unanswerable": false
+  },
+  {
+    "question_id": "q04",
+    "query": "Innerhalb welcher Frist muss ein Lieferantenwechsel in Österreich abgeschlossen sein und darf er Gebühren kosten?",
+    "filters": {"as_of_date": "2026-06-01"},
+    "expected_doc_ids": ["elwog_2010_statutes"],
+    "expected_sections": ["§ 77 ElWOG 2010"],
+    "forbidden_doc_ids": ["agb_wien_energie_2023_expired"],
+    "unanswerable": false
+  },
+  {
+    "question_id": "q05",
+    "query": "Wie hoch ist die Umsatzsteuer auf Strom in Österreich und wie werden Nettopreise in Bruttopreise umgerechnet?",
+    "filters": {"as_of_date": "2026-06-01"},
+    "expected_doc_ids": ["econtrol_guidelines_at"],
+    "expected_sections": ["EC-01"],
+    "forbidden_doc_ids": ["agb_wien_energie_2023_expired"],
+    "unanswerable": false
+  },
+  {
+    "question_id": "q06",
+    "query": "Warum unterscheidet E-Control zwischen Kosten im ersten Vertragsjahr und laufenden Recurring-Kosten ab dem zweiten Jahr?",
+    "filters": {"as_of_date": "2026-06-01"},
+    "expected_doc_ids": ["econtrol_guidelines_at"],
+    "expected_sections": ["EC-02"],
+    "forbidden_doc_ids": ["agb_wien_energie_2023_expired"],
+    "unanswerable": false
+  },
+  {
+    "question_id": "q07",
+    "query": "Was ist der Unterschied zwischen einem Fixpreistarif und einem Float- oder ÖSPI-Index-Tarif?",
+    "filters": {"as_of_date": "2026-06-01"},
+    "expected_doc_ids": ["econtrol_guidelines_at"],
+    "expected_sections": ["EC-03"],
+    "forbidden_doc_ids": ["agb_wien_energie_2023_expired"],
+    "unanswerable": false
+  },
+  {
+    "question_id": "q08",
+    "query": "Welche Kündigungsfrist und Bindungsfrist gelten aktuell in den AGB von Wien Energie für Fixpreis-Tarife 2026?",
+    "filters": {"supplier": "Wien Energie", "contract_type": "Fixpreis", "as_of_date": "2026-06-01"},
+    "expected_doc_ids": ["agb_wien_energie_2026"],
+    "expected_sections": ["WE26-§3"],
+    "forbidden_doc_ids": ["agb_wien_energie_2023_expired", "agb_verbund_2026", "agb_evn_2026", "agb_kelag_2026"],
+    "unanswerable": false
+  },
+  {
+    "question_id": "q09",
+    "query": "Welche Bonus- oder Gratismonate-Regeln bietet Wien Energie im aktuellen Fixpreis-Vertrag 2026 an?",
+    "filters": {"supplier": "Wien Energie", "contract_type": "Fixpreis", "as_of_date": "2026-06-01"},
+    "expected_doc_ids": ["agb_wien_energie_2026"],
+    "expected_sections": ["WE26-§4"],
+    "forbidden_doc_ids": ["agb_wien_energie_2023_expired", "agb_kelag_2026", "agb_verbund_2026"],
+    "unanswerable": false
+  },
+  {
+    "question_id": "q10",
+    "query": "Wie ist die Stromkennzeichnung und der Wechselbonus in den Verbund AGB 2026 geregelt?",
+    "filters": {"supplier": "Verbund", "contract_type": "Fixpreis", "as_of_date": "2026-06-01"},
+    "expected_doc_ids": ["agb_verbund_2026"],
+    "expected_sections": ["VB26-§1", "VB26-§2", "VB26-§4"],
+    "forbidden_doc_ids": ["agb_wien_energie_2026", "agb_evn_2026", "agb_wien_energie_2023_expired"],
+    "unanswerable": false
+  },
+  {
+    "question_id": "q11",
+    "query": "Welche Bindungsfrist und Preisanpassungsregel gelten im Float/ÖSPI-Tarif von Energie Steiermark?",
+    "filters": {"supplier": "Energie Steiermark", "contract_type": "Float/ÖSPI", "as_of_date": "2026-06-01"},
+    "expected_doc_ids": ["agb_steiermark_float_2026"],
+    "expected_sections": ["ST26-§2", "ST26-§3"],
+    "forbidden_doc_ids": ["agb_wien_energie_2026", "agb_verbund_2026", "agb_kelag_2026"],
+    "unanswerable": false
+  },
+  {
+    "question_id": "q12",
+    "query": "Wann müssen Preiserhöhungen laut interner CRM-Richtlinie an den Team Lead Pricing eskaliert werden?",
+    "filters": {"as_of_date": "2026-06-01"},
+    "expected_doc_ids": ["crm_policies_at"],
+    "expected_sections": ["CRM-POL-01"],
+    "forbidden_doc_ids": ["agb_wien_energie_2023_expired"],
+    "unanswerable": false
+  },
+  {
+    "question_id": "q13",
+    "query": "Ist automatische Kundenbenachrichtigung erlaubt, wenn ein Feld den Status needs_review oder ambiguous hat?",
+    "filters": {"as_of_date": "2026-06-01"},
+    "expected_doc_ids": ["crm_policies_at"],
+    "expected_sections": ["CRM-POL-02"],
+    "forbidden_doc_ids": ["agb_wien_energie_2023_expired"],
+    "unanswerable": false
+  },
+  {
+    "question_id": "q14",
+    "query": "Welche internen Regeln gelten bei einer Bindungsfrist von mehr als 12 Monaten im CRM?",
+    "filters": {"as_of_date": "2026-06-01"},
+    "expected_doc_ids": ["crm_policies_at"],
+    "expected_sections": ["CRM-POL-03"],
+    "forbidden_doc_ids": ["agb_wien_energie_2023_expired"],
+    "unanswerable": false
+  },
+  {
+    "question_id": "q15",
+    "query": "Welche Daten dürfen in technischen JSONL-Inference-Logs gespeichert werden und was ist aus Datenschutzgründen verboten?",
+    "filters": {"as_of_date": "2026-06-01"},
+    "expected_doc_ids": ["crm_policies_at"],
+    "expected_sections": ["CRM-POL-06"],
+    "forbidden_doc_ids": ["agb_wien_energie_2023_expired"],
+    "unanswerable": false
+  },
+  {
+    "question_id": "u01",
+    "query": "Welche Kündigungsfristen gelten nach der deutschen StromGVV für Ersatzversorgung in Berlin?",
+    "filters": {"jurisdiction": "AT", "as_of_date": "2026-06-01"},
+    "expected_doc_ids": [],
+    "expected_sections": [],
+    "forbidden_doc_ids": [],
+    "unanswerable": true
+  },
+  {
+    "question_id": "u02",
+    "query": "Wie hoch sind die aktuellen Erdgaspreise für Gewerbekunden in Bayern bei E.ON?",
+    "filters": {"jurisdiction": "AT", "as_of_date": "2026-06-01"},
+    "expected_doc_ids": [],
+    "expected_sections": [],
+    "forbidden_doc_ids": [],
+    "unanswerable": true
+  },
+  {
+    "question_id": "u03",
+    "query": "Welche Bonusbedingungen bietet der Anbieter VorarlbergMegaPower GmbH für Wärmepumpen?",
+    "filters": {"supplier": "VorarlbergMegaPower", "jurisdiction": "AT", "as_of_date": "2026-06-01", "include_global_all": false},
+    "expected_doc_ids": [],
+    "expected_sections": [],
+    "forbidden_doc_ids": [],
+    "unanswerable": true
+  },
+  {
+    "question_id": "u04",
+    "query": "Wie hoch ist die Schweizer Mehrwertsteuer auf Haushaltsstrom in Zürich ab 2027?",
+    "filters": {"jurisdiction": "AT", "as_of_date": "2026-06-01"},
+    "expected_doc_ids": [],
+    "expected_sections": [],
+    "forbidden_doc_ids": [],
+    "unanswerable": true
+  },
+  {
+    "question_id": "u05",
+    "query": "Wie beantrage ich einen Reisepass bei einer Botschaft in Madrid?",
+    "filters": {"jurisdiction": "AT", "as_of_date": "2026-06-01"},
+    "expected_doc_ids": [],
+    "expected_sections": [],
+    "forbidden_doc_ids": [],
+    "unanswerable": true
+  }
+]
